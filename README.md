@@ -112,7 +112,32 @@ A cultura é um campo configurável. Para incluir culturas indígenas, quilombol
 ### Identidade visual
 A logo oficial fica em `src/assets/brand/`, já sem fundo: `logo-dark.webp` (letras claras, para fundo escuro), `logo-light.webp` (letras escuras, para o modo claro) e `mark.webp` (só o "T" trançado). O componente `src/components/Logo.tsx` escolhe a versão certa conforme o tema. Tipografia: Sora (títulos) e Poppins (texto).
 
-As imagens de eventos, posts e portfólio são ilustrações vetoriais por categoria (`src/components/Thumb.tsx`), no estilo da trama da logo. Em produção, entram as fotos enviadas pelos produtores.
+As fotos de eventos, posts e portfólio são fotos reais da **Wikimedia Commons**, com licenças livres (`src/config/photos.ts`). Elas são carregadas direto da Commons; se não carregarem (sem internet ou bloqueio), aparece a ilustração da categoria (`src/components/Thumb.tsx`). Em produção, entram as fotos enviadas pelos próprios produtores.
+
+#### Créditos das fotos
+Autor e licença de cada foto estão na página do arquivo:
+
+- [Long cornrows.jpg](https://commons.wikimedia.org/wiki/File:Long_cornrows.jpg)
+- [Maracatu Nação - Recife, Pernambuco, Brazil.jpg](https://commons.wikimedia.org/wiki/File:Maracatu_Na%C3%A7%C3%A3o_-_Recife%2C_Pernambuco%2C_Brazil.jpg)
+- [Woman dancing african dance in the street, São Paulo downtown.jpg](https://commons.wikimedia.org/wiki/File:Woman_dancing_african_dance_in_the_street%2C_S%C3%A3o_Paulo_downtown.jpg)
+- [Artesanato feira Caruaru.jpg](https://commons.wikimedia.org/wiki/File:Artesanato_feira_Caruaru.jpg)
+- [African Textile Design Pattern.jpg](https://commons.wikimedia.org/wiki/File:African_Textile_Design_Pattern.jpg)
+- [Afro-Brasilian Dancer Kelly Baldonado - Dun Laoghaire 2009 (3876573276).jpg](https://commons.wikimedia.org/wiki/File:Afro-Brasilian_Dancer_Kelly_Baldonado_-_Dun_Laoghaire_2009_%283876573276%29.jpg)
+- [Roda de capoeira1.jpg](https://commons.wikimedia.org/wiki/File:Roda_de_capoeira1.jpg)
+- [Acaraje-Baiana.jpg](https://commons.wikimedia.org/wiki/File:Acaraje-Baiana.jpg)
+- [Music instrument alfaia.jpg](https://commons.wikimedia.org/wiki/File:Music_instrument_alfaia.jpg)
+- [Box Braids.jpg](https://commons.wikimedia.org/wiki/File:Box_Braids.jpg)
+- [Maracatu Nação - Recife, Pernambuco, Brazil(2).jpg](https://commons.wikimedia.org/wiki/File:Maracatu_Na%C3%A7%C3%A3o_-_Recife%2C_Pernambuco%2C_Brazil%282%29.jpg)
+- [Samba de Roda do Recôncavo - Bahia - 3909 010.jpg](https://commons.wikimedia.org/wiki/File:Samba_de_Roda_do_Rec%C3%B4ncavo_-_Bahia_-_3909_010.jpg)
+- [Feira de artesanato em Viçosa 02.jpg](https://commons.wikimedia.org/wiki/File:Feira_de_artesanato_em_Vi%C3%A7osa_02.jpg)
+- [Cornrows Into Braided Bun.JPG](https://commons.wikimedia.org/wiki/File:Cornrows_Into_Braided_Bun.JPG)
+- [Senegalese braids.jpg](https://commons.wikimedia.org/wiki/File:Senegalese_braids.jpg)
+- [Maracatu Estrelha Brilhante do Recife - 0144.jpg](https://commons.wikimedia.org/wiki/File:Maracatu_Estrelha_Brilhante_do_Recife_-_0144.jpg)
+- [Alberto Henschel - Negra com turbante.jpg](https://commons.wikimedia.org/wiki/File:Alberto_Henschel_-_Negra_com_turbante.jpg)
+- [Capoeira-three-berimbau-one-pandeiro.jpg](https://commons.wikimedia.org/wiki/File:Capoeira-three-berimbau-one-pandeiro.jpg)
+- [Baiana do acaraje.jpg](https://commons.wikimedia.org/wiki/File:Baiana_do_acaraje.jpg)
+- [Abe agbe afoxe.jpg](https://commons.wikimedia.org/wiki/File:Abe_agbe_afoxe.jpg)
+- [Samba de Roda do Recôncavo - Bahia - 3909 005.jpg](https://commons.wikimedia.org/wiki/File:Samba_de_Roda_do_Rec%C3%B4ncavo_-_Bahia_-_3909_005.jpg)
 
 ## Fora do MVP (visão de futuro)
 Pagamento real (Pix e cartão), chat entre público e produtor, app mobile, mapa interativo, marketplace de produtos, curadoria comunitária para o selo, páginas de coletivo com vários integrantes e expansão para outras culturas.

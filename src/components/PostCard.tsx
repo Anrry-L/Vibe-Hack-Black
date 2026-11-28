@@ -8,7 +8,7 @@ import { timeAgo } from '../utils/format'
 import { getCategory } from '../config/categories'
 import { Avatar, CategoryChip, VerifiedBadge } from './ui'
 import { Icon } from './Icon'
-import { Thumb } from './Thumb'
+import { Media } from './Media'
 import { Comments } from './Comments'
 
 export function PostCard({ post }: { post: Post }) {
@@ -39,7 +39,7 @@ export function PostCard({ post }: { post: Post }) {
         </span>
       </div>
       <p className="post-text">{post.text}</p>
-      <Thumb category={post.category} seed={post.id} label={getCategory(post.category)?.name} />
+      <Media category={post.category} seed={post.id} label={getCategory(post.category)?.name} width={800} credit />
       <div className="post-actions">
         <button className={`btn btn-ghost btn-sm ${liked ? 'liked' : ''}`} disabled={!me} onClick={() => me && toggleLike(me.id, post.id)} aria-pressed={liked}>
           <Icon name="heart" size={17} filled={liked} /> {post.likes.length}

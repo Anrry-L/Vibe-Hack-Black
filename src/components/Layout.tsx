@@ -45,7 +45,6 @@ export function Layout() {
             <NavLink to="/feed">Feed</NavLink>
             <NavLink to="/planos">Planos</NavLink>
             {me?.role === 'producer' && <NavLink to="/painel">Painel</NavLink>}
-            {me?.role === 'user' && <NavLink to="/minha-conta">Minha conta</NavLink>}
             <NavLink to="/sobre">Sobre nós</NavLink>
             {me ? (
               <a

@@ -14,7 +14,7 @@ import { EventCard } from '../components/EventCard'
 import { PostCard } from '../components/PostCard'
 import { ProducerCard } from '../components/ProducerCard'
 import { Avatar, CategoryChip, EmptyState, Meta, Stars, VerifiedBadge } from '../components/ui'
-import { Thumb } from '../components/Thumb'
+import { Media } from '../components/Media'
 import { Icon } from '../components/Icon'
 
 type Tab = 'sobre' | 'agenda' | 'portfolio' | 'publicacoes' | 'avaliacoes' | 'conexoes'
@@ -62,7 +62,7 @@ export default function ProducerProfile() {
       <div className="stack">
         <div className="card profile-card">
           <div className="profile-banner">
-            <Thumb category={p.category} seed={producer.id} label={producer.name} />
+            <Media category={p.category} seed={producer.id} label={producer.name} width={1200} />
           </div>
           <div className="profile-body">
           <div className="profile-head">
@@ -173,7 +173,7 @@ export default function ProducerProfile() {
               <div className="grid grid-3">
                 {p.portfolio.map((item) => (
                   <div key={item.title} className="portfolio-item">
-                    <Thumb category={p.category} seed={item.title} label={item.title} />
+                    <Media category={p.category} seed={item.title} label={item.title} width={600} />
                     <strong className="small">{item.title}</strong>
                   </div>
                 ))}

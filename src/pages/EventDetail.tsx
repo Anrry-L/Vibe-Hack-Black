@@ -4,9 +4,8 @@ import { useCurrentUser } from '../hooks/useCurrentUser'
 import { toggleGoing } from '../services/events'
 import { formatPrice, formatWeekday } from '../utils/format'
 import { getCulture } from '../config/cultures'
-import { getCategory } from '../config/categories'
 import { Comments } from '../components/Comments'
-import { Thumb } from '../components/Thumb'
+import { Media } from '../components/Media'
 import { Icon } from '../components/Icon'
 import { AccessChip, Avatar, CategoryChip, EmptyState, VerifiedBadge } from '../components/ui'
 
@@ -36,7 +35,7 @@ export default function EventDetail() {
       <div className="two-col">
         <div className="stack">
           <div className="card">
-            <Thumb category={event.category} seed={event.id} className="big" label={getCategory(event.category)?.name} />
+            <Media category={event.category} seed={event.id} className="big" label={event.title} width={1200} credit />
             <div className="chip-row" style={{ marginTop: 16 }}>
               <CategoryChip id={event.category} />
               <span className="chip">{getCulture(event.culture)?.name}</span>

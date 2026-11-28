@@ -6,11 +6,10 @@ import { BRAND } from '../config/brand'
 import { getPlan } from '../config/plans'
 import { EventCard } from '../components/EventCard'
 import { ProducerCard } from '../components/ProducerCard'
-import { Thumb } from '../components/Thumb'
+import { Media } from '../components/Media'
 import { Avatar, CategoryChip, Meta, VerifiedBadge } from '../components/ui'
 import { useCurrentUser } from '../hooks/useCurrentUser'
-import { addDaysISO, formatDate, formatPrice, formatWeekday } from '../utils/format'
-import { getCategory } from '../config/categories'
+import { addDaysISO, formatDate, formatPrice, formatWeekday, timeAgo } from '../utils/format'
 import { Icon } from '../components/Icon'
 import logoDark from '../assets/brand/logo-dark.webp'
 
@@ -21,6 +20,8 @@ export default function Home() {
   const [q, setQ] = useState('')
   const events = useDB((db) => db.events)
   const users = useDB((db) => db.users)
+  const posts = useDB((db) => db.posts)
+  const comments = useDB((db) => db.comments)
   const me = useCurrentUser()
   const upcoming = searchEvents(events, users, {})
   const upcoming30 = upcoming.filter((e) => e.date <= addDaysISO(30))
@@ -134,7 +135,7 @@ export default function Home() {
         {featured && (
           <Link to={`/evento/${featured.id}`} className="card card-link agenda-featured">
             <div className="cover">
-              <Thumb category={featured.category} seed={featured.id} className="big" label={getCategory(featured.category)?.name} />
+              <Media category={featured.category} seed={featured.id} className="big" label={featured.title} width={1000} />
               <span className="pill left">Destaque</span>
             </div>
             <CategoryChip id={featured.category} />
@@ -173,6 +174,51 @@ export default function Home() {
           })}
         </div>
       </div>
+
+      <section className="feed-band">
+        <div className="section-title" style={{ marginTop: 0 }}>
+          <div>
+            <span className="eyebrow">
+              <Icon name="comment" size={14} /> Feed da comunidade
+            </span>
+            <h2>O que os produtores estão compartilhando</h2>
+          </div>
+          <Link to="/feed">
+            Abrir o feed <Icon name="arrowRight" size={16} />
+          </Link>
+        </div>
+        <div className="h-scroll feed-scroll">
+          {posts.slice(0, 6).map((p) => {
+            const author = users.find((u) => u.id === p.producerId)
+            if (!author) return null
+            const ncom = comments.filter((c) => c.targetType === 'post' && c.targetId === p.id).length
+            return (
+              <Link key={p.id} to="/feed" className="card card-link feed-card">
+                <div className="row nowrap" style={{ gap: 10 }}>
+                  <Avatar user={author} size={36} />
+                  <div style={{ minWidth: 0 }}>
+                    <strong className="small feed-author">{author.name}</strong>
+                    <div className="small muted">{timeAgo(p.createdAt)}</div>
+                  </div>
+                </div>
+                <Media category={p.category} seed={p.id} label={author.name} width={600} />
+                <p className="feed-text">{p.text}</p>
+                <div className="meta-list" style={{ marginTop: 'auto' }}>
+                  <Meta icon="heart">{p.likes.length}</Meta>
+                  <Meta icon="comment">{ncom}</Meta>
+                </div>
+              </Link>
+            )
+          })}
+          <Link to="/feed" className="feed-card feed-more">
+            <span className="feature-icon">
+              <Icon name="arrowRight" size={22} />
+            </span>
+            <strong>Ver todas as publicações</strong>
+            <span className="small muted">Comente, curta e siga quem faz a cultura.</span>
+          </Link>
+        </div>
+      </section>
 
       {spotlight?.producer && (
         <>

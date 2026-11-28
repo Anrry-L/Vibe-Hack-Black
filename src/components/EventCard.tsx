@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import type { CultureEvent } from '../types'
 import { useDB } from '../store/db'
 import { formatDate, formatPrice, plural } from '../utils/format'
-import { getCategory } from '../config/categories'
-import { Thumb } from './Thumb'
+import { Media } from './Media'
 import { AccessChip, CategoryChip, Meta, VerifiedBadge } from './ui'
 
 export function EventCard({ event }: { event: CultureEvent }) {
@@ -11,7 +10,7 @@ export function EventCard({ event }: { event: CultureEvent }) {
   return (
     <Link to={`/evento/${event.id}`} className="card card-link event-card">
       <div className="cover">
-        <Thumb category={event.category} seed={event.id} label={getCategory(event.category)?.name} />
+        <Media category={event.category} seed={event.id} label={event.title} width={640} />
         <span className="pill left">{formatDate(event.date)}</span>
         <span className={`pill right ${event.price <= 0 ? 'free' : ''}`}>{formatPrice(event.price)}</span>
       </div>

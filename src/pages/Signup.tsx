@@ -5,7 +5,7 @@ import type { Role } from '../types'
 import { CITIES, LOCATIONS } from '../config/locations'
 import { CATEGORIES } from '../config/categories'
 import { DEFAULT_CULTURE } from '../config/cultures'
-import { Thumb } from '../components/Thumb'
+import { Media } from '../components/Media'
 import { Icon } from '../components/Icon'
 
 export default function Signup() {
@@ -22,13 +22,13 @@ export default function Signup() {
         <p className="center muted">Você pode mudar de ideia depois criando outra conta.</p>
         <div className="grid grid-2 mt">
           <button className="card card-link role-card" onClick={() => setRole('user')}>
-            <Thumb category="danca" seed="publico" label="Público" />
+            <Media category="danca" seed="ev_aulao_danca" label="Público" width={600} />
             <h2 style={{ marginTop: 6 }}>Sou público</h2>
             <p className="muted">Quero descobrir eventos, seguir produtores, comentar e contratar serviços.</p>
             <strong style={{ color: 'var(--c-secondary)' }}>Grátis para sempre</strong>
           </button>
           <button className="card card-link role-card" onClick={() => setRole('producer')}>
-            <Thumb category="trancas" seed="produtor" label="Produtor Cultural" />
+            <Media category="trancas" seed="ev_oficina_trancas" label="Produtor Cultural" width={600} />
             <h2 style={{ marginTop: 6 }}>Sou Produtor Cultural</h2>
             <p className="muted">Trancista, ateliê, grupo, mestre, coletivo ou negócio. Quero publicar eventos e receber pedidos.</p>
             <strong style={{ color: 'var(--c-primary)' }}>Plano Raiz grátis · Semente e Comunidade</strong>
