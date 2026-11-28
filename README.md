@@ -120,3 +120,11 @@ Pagamento real (Pix e cartão), chat entre público e produtor, app mobile, mapa
 ---
 
 > *"A TECE não cria cultura afro-brasileira; ela cria o lugar onde ela pode ser encontrada, reconhecida, frequentada e remunerada."*
+
+## Site publicado
+
+O MVP é publicado automaticamente no GitHub Pages a cada push na `main`
+(workflow `.github/workflows/deploy-pages.yml`, que gera a pasta `dist` e a envia
+para a branch `gh-pages`).
+
+Endereço: https://anrry-l.github.io/vibe-hack-black/
