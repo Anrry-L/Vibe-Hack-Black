@@ -1,0 +1,26 @@
+/*
+ * TEMA DA TECE
+ * Troque a paleta aqui. Todas as telas usam apenas estas variáveis.
+ * (Paleta provisória: terracota, ouro, verde-folha, café e areia.)
+ */
+:root {
+  --c-primary: #c4532a; /* terracota: botões, links, destaques */
+  --c-primary-dark: #9c3d1c;
+  --c-secondary: #2f6b4f; /* verde-folha: selos, sucesso */
+  --c-accent: #e0a526; /* ouro: detalhes, avaliações */
+  --c-ink: #1e1b18; /* café: texto principal e fundos escuros */
+  --c-ink-soft: #5a524b; /* texto secundário */
+  --c-bg: #fbf5ec; /* areia: fundo da página */
+  --c-surface: #ffffff; /* cartões */
+  --c-border: #eadfce;
+  --c-muted: #f3eadc;
+  --c-danger: #b3261e;
+
+  --font-display: 'Sora', 'Poppins', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(30, 27, 24, 0.06), 0 6px 20px rgba(30, 27, 24, 0.06);
+  --max-width: 1160px;
+}
