@@ -1942,3 +1942,6 @@ button.chip {
   text-decoration: none;
   border-color: var(--c-primary);
 }
+.media img {
+  object-position: center 30%;
+}
