@@ -4,18 +4,18 @@ import { useDB } from '../store/db'
 import { useCurrentUser } from '../hooks/useCurrentUser'
 import { assertCanPublishEvent, createEvent, deleteEvent, PermissionError } from '../services/events'
 import { replyRequest } from '../services/requests'
-import { requestVerification, updateProducer, followersOf } from '../services/users'
-import { ratingOf } from '../services/social'
+import { updateProducer } from '../services/users'
 import { getPlan } from '../config/plans'
 import { CATEGORIES } from '../config/categories'
 import { CULTURES } from '../config/cultures'
 import { CITIES, LOCATIONS } from '../config/locations'
 import { ACCESSIBILITY } from '../config/accessibility'
 import { formatDate, formatPrice, timeAgo, todayISO } from '../utils/format'
-import type { ServiceRequest, User } from '../types'
-import { Avatar, EmptyState, Stars, VerifiedBadge } from '../components/ui'
+import type { User } from '../types'
+import { Avatar, EmptyState, VerifiedBadge } from '../components/ui'
 import { Icon } from '../components/Icon'
 import { ProfileEditor } from '../components/ProfileEditor'
+import { Overview } from '../components/dashboard/Overview'
 
 type Tab = 'resumo' | 'pedidos' | 'eventos' | 'perfil'
 
@@ -80,112 +80,6 @@ export default function Dashboard() {
       {tab === 'eventos' && <MyEvents me={me} />}
       {tab === 'perfil' && <EditProfile me={me} />}
     </>
-  )
-}
-
-function Overview({ me, goTo }: { me: User; goTo: (t: Tab) => void }) {
-  const users = useDB((db) => db.users)
-  const events = useDB((db) => db.events).filter((e) => e.producerId === me.id)
-  const requests = useDB((db) => db.requests).filter((r) => r.producerId === me.id)
-  const reviews = useDB((db) => db.reviews)
-  const plan = getPlan(me.producer!.plan)!
-  const { avg, count } = ratingOf(me.id, reviews)
-  const going = events.reduce((s, e) => s + e.going.length, 0)
-  const newReq = requests.filter((r) => r.status === 'novo').length
-  const verification = me.producer!.verification
-
-  return (
-    <div className="stack" style={{ gap: 20 }}>
-      <div className="grid grid-stats">
-        <div className="stat">
-          <span className="small muted">Pedidos novos</span>
-          <strong>{newReq}</strong>
-        </div>
-        <div className="stat">
-          <span className="small muted">Confirmações "Eu vou"</span>
-          <strong>{going}</strong>
-        </div>
-        <div className="stat">
-          <span className="small muted">Seguidores</span>
-          <strong>{followersOf(me.id, users).length}</strong>
-        </div>
-        <div className="stat">
-          <span className="small muted">Conexões</span>
-          <strong>{me.producer!.connections.length}</strong>
-        </div>
-        <div className="stat">
-          <span className="small muted">Avaliação</span>
-          <strong>{count ? avg.toFixed(1) : '–'}</strong>
-          <Stars value={avg} />
-        </div>
-      </div>
-
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
-        <div className="card">
-          <h3>Pedidos recentes</h3>
-          {requests.slice(0, 3).map((r) => (
-            <RequestRow key={r.id} r={r} />
-          ))}
-          {!requests.length && <p className="muted">Nenhum pedido ainda. Complete seu perfil para aparecer melhor nas buscas.</p>}
-          <button className="btn btn-ghost btn-sm" onClick={() => goTo('pedidos')}>
-            Ver todos →
-          </button>
-        </div>
-        <div className="stack">
-          <div className="card">
-            <h3>Seu plano: {plan.name}</h3>
-            <ul className="small" style={{ paddingLeft: 18 }}>
-              {plan.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            {plan.id !== 'comunidade' && (
-              <Link to="/planos" className="btn btn-sm">
-                Fazer upgrade
-              </Link>
-            )}
-          </div>
-          <div className="card">
-            <h3>Selo de verificação</h3>
-            {verification === 'verified' && <p className="success">
-                <Icon name="verified" size={16} /> Seu perfil é verificado pela curadoria da TECE.
-              </p>}
-            {verification === 'pending' && <p className="notice small">Solicitação em análise pela curadoria da comunidade.</p>}
-            {verification === 'none' &&
-              (plan.limits.canRequestVerification ? (
-                <>
-                  <p className="small muted">O selo mostra ao público que você é quem faz, não quem só usa a estética.</p>
-                  <button className="btn btn-green btn-sm" onClick={() => requestVerification(me.id)}>
-                    Solicitar verificação
-                  </button>
-                </>
-              ) : (
-                <p className="small muted">
-                  Disponível a partir do plano Semente. <Link to="/planos">Ver planos</Link>
-                </p>
-              ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function RequestRow({ r }: { r: ServiceRequest }) {
-  const from = useDB((db) => db.users.find((u) => u.id === r.fromUserId))
-  return (
-    <div className="comment">
-      {from && <Avatar user={from} size={32} />}
-      <div style={{ flex: 1 }}>
-        <div className="row between small">
-          <strong>{from?.name}</strong>
-          <span className={`status status-${r.status}`}>{r.status}</span>
-        </div>
-        <div className="small muted">
-          {r.type === 'orcamento' ? 'Orçamento' : 'Interesse'} · {r.service} · {timeAgo(r.createdAt)}
-        </div>
-      </div>
-    </div>
   )
 }
 

@@ -5,7 +5,7 @@ import { addDaysISO } from '../utils/format'
 // Pessoas, negócios e grupos são fictícios. As datas são relativas ao dia
 // em que a demo é aberta, para os eventos sempre aparecerem como futuros.
 
-export const SEED_VERSION = 5
+export const SEED_VERSION = 6
 export const DEMO_PASSWORD = '1234'
 
 const ago = (days: number, hours = 0) => new Date(Date.now() - (days * 24 + hours) * 3600 * 1000).toISOString()
@@ -303,6 +303,22 @@ export function createSeed(): Database {
       going: ['u_joana', 'u_luiza'],
     }),
     ev({
+      id: 'ev_trancas_infantis',
+      producerId: 'p_dandara',
+      title: 'Tarde de tranças infantis com contação de histórias',
+      description:
+        'Uma tarde para as crianças: tranças simples e coloridas enquanto ouvimos histórias de rainhas e guerreiras africanas. Responsáveis podem aprender a técnica junto.',
+      category: 'trancas',
+      city: 'Recife',
+      neighborhood: 'Água Fria',
+      address: 'Espaço Dandara, Rua da Esperança, 120',
+      date: addDaysISO(11),
+      time: '15:00',
+      price: 0,
+      accessibility: ['infantil', 'cadeirante'],
+      going: ['u_ana', 'u_joana', 'u_luiza', 'u_marcos', 'u_pedro'],
+    }),
+    ev({
       id: 'ev_ensaio_maracatu',
       producerId: 'p_tambores',
       title: 'Ensaio aberto de maracatu de baque virado',
@@ -479,11 +495,13 @@ export function createSeed(): Database {
     { id: 'c4', targetType: 'event', targetId: 'ev_ensaio_maracatu', authorId: 'p_tambores', text: 'É só chegar, Pedro! Os instrumentos ficam com a gente.', createdAt: ago(0, 20) },
     { id: 'c5', targetType: 'event', targetId: 'ev_oficina_trancas', authorId: 'u_luiza', text: 'Serve para quem nunca trançou?', createdAt: ago(2) },
     { id: 'c6', targetType: 'event', targetId: 'ev_oficina_trancas', authorId: 'p_dandara', text: 'Serve sim, Luiza! Começamos do básico.', createdAt: ago(1, 22) },
+    { id: 'c7', targetType: 'event', targetId: 'ev_trancas_infantis', authorId: 'u_ana', text: 'Vou levar minha sobrinha, ela vai amar!', createdAt: ago(0, 6) },
   ]
 
   const reviews: Review[] = [
     { id: 'r1', producerId: 'p_dandara', authorId: 'u_joana', rating: 5, text: 'Trabalho impecável, as tranças duraram mais de dois meses. E ainda aprendi a história de cada desenho.', createdAt: ago(12) },
     { id: 'r2', producerId: 'p_dandara', authorId: 'u_luiza', rating: 5, text: 'Atendimento acolhedor e pontual. Recomendo demais!', createdAt: ago(20) },
+    { id: 'r9', producerId: 'p_dandara', authorId: 'u_pedro', rating: 4, text: 'Minha filha amou as tranças. Só demorou um pouco mais do que o combinado.', createdAt: ago(3) },
     { id: 'r3', producerId: 'p_ewa', authorId: 'u_joana', rating: 5, text: 'Meu vestido de formatura ficou lindo e sob medida.', createdAt: ago(15) },
     { id: 'r4', producerId: 'p_ara', authorId: 'u_ana', rating: 5, text: 'As aulas mudaram minha relação com o meu corpo.', createdAt: ago(8) },
     { id: 'r5', producerId: 'p_ara', authorId: 'u_marcos', rating: 4, text: 'Ótimo coletivo, só queria mais turmas à noite.', createdAt: ago(18) },
@@ -525,6 +543,14 @@ export function createSeed(): Database {
       status: 'novo',
       createdAt: ago(1),
     },
+    { id: 'rq4', producerId: 'p_dandara', fromUserId: 'u_ana', type: 'orcamento', service: 'Fulani braids', message: 'Queria fulani com miçangas para um casamento.', status: 'novo', createdAt: ago(1, 4) },
+    { id: 'rq5', producerId: 'p_dandara', fromUserId: 'u_marcos', type: 'interesse', service: 'Oficina de tranças (grupo)', message: 'Faz oficina em escola? Sou professor em Casa Amarela.', status: 'respondido', reply: 'Faço sim, Marcos! Vamos combinar uma visita.', createdAt: ago(2, 6) },
+    { id: 'rq6', producerId: 'p_dandara', fromUserId: 'u_pedro', type: 'orcamento', service: 'Nagô simples', message: 'Nagô para minha filha de 8 anos.', status: 'fechado', reply: 'Fica R$ 80, sábado às 9h pode ser?', createdAt: ago(4) },
+    { id: 'rq7', producerId: 'p_dandara', fromUserId: 'u_joana', type: 'orcamento', service: 'Nagô simples', message: 'Nagô lateral para um ensaio de fotos.', status: 'fechado', reply: 'Combinado, te espero quinta!', createdAt: ago(6) },
+    { id: 'rq8', producerId: 'p_dandara', fromUserId: 'u_ana', type: 'interesse', service: 'Box braids', message: 'Quanto tempo dura a box braids?', status: 'respondido', reply: 'De 6 a 8 semanas com os cuidados certos.', createdAt: ago(9) },
+    { id: 'rq9', producerId: 'p_dandara', fromUserId: 'u_luiza', type: 'orcamento', service: 'Box braids', message: 'Box braids curtas, com franja.', status: 'fechado', reply: 'R$ 250 com o material.', createdAt: ago(11) },
+    { id: 'rq10', producerId: 'p_dandara', fromUserId: 'u_marcos', type: 'orcamento', service: 'Fulani braids', message: 'Para minha esposa, de presente.', status: 'fechado', reply: 'Que presente lindo! Fica R$ 220.', createdAt: ago(16) },
+    { id: 'rq11', producerId: 'p_dandara', fromUserId: 'u_pedro', type: 'interesse', service: 'Oficina de tranças (grupo)', message: 'Tem turma no sábado?', status: 'respondido', reply: 'A próxima é em dezembro!', createdAt: ago(23) },
   ]
 
   return {
