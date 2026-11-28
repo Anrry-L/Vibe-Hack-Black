@@ -4,7 +4,7 @@ import { useDB } from '../store/db'
 import { useCurrentUser } from '../hooks/useCurrentUser'
 import { assertCanPublishEvent, createEvent, deleteEvent, PermissionError } from '../services/events'
 import { replyRequest } from '../services/requests'
-import { requestVerification, updateProducer, updateProfile, followersOf } from '../services/users'
+import { requestVerification, updateProducer, followersOf } from '../services/users'
 import { ratingOf } from '../services/social'
 import { getPlan } from '../config/plans'
 import { CATEGORIES } from '../config/categories'
@@ -15,6 +15,7 @@ import { formatDate, formatPrice, timeAgo, todayISO } from '../utils/format'
 import type { ServiceRequest, User } from '../types'
 import { Avatar, EmptyState, Stars, VerifiedBadge } from '../components/ui'
 import { Icon } from '../components/Icon'
+import { ProfileEditor } from '../components/ProfileEditor'
 
 type Tab = 'resumo' | 'pedidos' | 'eventos' | 'perfil'
 
@@ -441,11 +442,22 @@ function MyEvents({ me }: { me: User }) {
 }
 
 function EditProfile({ me }: { me: User }) {
+  return (
+    <div className="stack" style={{ gap: 28 }}>
+      <ProducerDetails me={me} />
+      <div>
+        <h2>Dados da conta</h2>
+        <ProfileEditor user={me} showInterests={false} />
+      </div>
+    </div>
+  )
+}
+
+type ServiceRow = { name: string; price: string }
+
+function ProducerDetails({ me }: { me: User }) {
   const p = me.producer!
-  const [saved, setSaved] = useState(false)
-  const [form, setForm] = useState({
-    name: me.name,
-    bio: me.bio,
+  const initial = {
     headline: p.headline,
     category: p.category,
     culture: p.culture,
@@ -455,129 +467,148 @@ function EditProfile({ me }: { me: User }) {
     rootsTitle: p.roots.title,
     rootsOrigin: p.roots.origin,
     rootsPresent: p.roots.present,
-    services: p.services.map((s) => `${s.name} | ${s.price}`).join('\n'),
-    portfolio: p.portfolio.map((s) => s.title).join('\n'),
-  })
-  const set = (k: keyof typeof form, v: string) => {
+    services: p.services as ServiceRow[],
+    portfolio: p.portfolio.map((x) => x.title),
+  }
+  const [form, setForm] = useState(initial)
+  const [saved, setSaved] = useState(false)
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial)
+  const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => {
     setSaved(false)
     setForm((f) => ({ ...f, [k]: v }))
   }
+  const setService = (i: number, patch: Partial<ServiceRow>) => set('services', form.services.map((s, j) => (i === j ? { ...s, ...patch } : s)))
 
   return (
     <form
-      className="card"
+      className="stack"
+      style={{ gap: 20 }}
       onSubmit={(e) => {
         e.preventDefault()
-        updateProfile(me.id, { name: form.name.trim(), bio: form.bio })
         updateProducer(me.id, {
-          headline: form.headline,
+          headline: form.headline.trim(),
           category: form.category,
           culture: form.culture,
-          territory: form.territory,
-          instagram: form.instagram || undefined,
-          whatsapp: form.whatsapp || undefined,
-          roots: { title: form.rootsTitle, origin: form.rootsOrigin, present: form.rootsPresent },
-          services: form.services
-            .split('\n')
-            .map((l) => l.split('|').map((x) => x.trim()))
-            .filter(([n]) => n)
-            .map(([name, price]) => ({ name, price: price ?? '' })),
-          portfolio: form.portfolio
-            .split('\n')
-            .map((l) => l.trim())
-            .filter(Boolean)
-            .map((title) => ({ title })),
+          territory: form.territory.trim(),
+          instagram: form.instagram.trim() || undefined,
+          whatsapp: form.whatsapp.trim() || undefined,
+          roots: { title: form.rootsTitle.trim(), origin: form.rootsOrigin.trim(), present: form.rootsPresent.trim() },
+          services: form.services.filter((s) => s.name.trim()).map((s) => ({ name: s.name.trim(), price: s.price.trim() })),
+          portfolio: form.portfolio.filter((t) => t.trim()).map((title) => ({ title: title.trim() })),
         })
         setSaved(true)
       }}
     >
-      <h2>Perfil público</h2>
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="n">Nome</label>
-          <input id="n" required value={form.name} onChange={(e) => set('name', e.target.value)} />
-        </div>
+      <section className="card">
+        <h2>Vitrine do produtor</h2>
         <div className="field">
           <label htmlFor="h">Frase de apresentação</label>
-          <input id="h" value={form.headline} onChange={(e) => set('headline', e.target.value)} />
+          <input id="h" maxLength={90} placeholder="Ex.: Tranças nagô e box braids com história" value={form.headline} onChange={(e) => set('headline', e.target.value)} />
         </div>
-      </div>
-      <div className="field">
-        <label htmlFor="b">Sobre</label>
-        <textarea id="b" value={form.bio} onChange={(e) => set('bio', e.target.value)} />
-      </div>
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="cat">Categoria</label>
-          <select id="cat" value={form.category} onChange={(e) => set('category', e.target.value)}>
-            {CATEGORIES.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+        <div className="form-row">
+          <div className="field">
+            <label htmlFor="cat">Categoria</label>
+            <select id="cat" value={form.category} onChange={(e) => set('category', e.target.value)}>
+              {CATEGORIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="cul">Cultura</label>
+            <select id="cul" value={form.culture} onChange={(e) => set('culture', e.target.value)}>
+              {CULTURES.filter((c) => c.active).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className="field">
-          <label htmlFor="cul">Cultura</label>
-          <select id="cul" value={form.culture} onChange={(e) => set('culture', e.target.value)}>
-            {CULTURES.filter((c) => c.active).map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <div className="form-row">
         <div className="field">
           <label htmlFor="ter">Território de atuação</label>
           <input id="ter" value={form.territory} onChange={(e) => set('territory', e.target.value)} />
         </div>
-        <div className="field">
-          <label htmlFor="ig">Instagram</label>
-          <input id="ig" value={form.instagram} onChange={(e) => set('instagram', e.target.value)} />
+        <div className="form-row">
+          <div className="field">
+            <label htmlFor="ig">Instagram</label>
+            <input id="ig" placeholder="@seuperfil" value={form.instagram} onChange={(e) => set('instagram', e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="wa">WhatsApp (só para quem está logado)</label>
+            <input id="wa" inputMode="tel" placeholder="(81) 9 0000-0000" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} />
+          </div>
         </div>
-      </div>
-      <div className="field">
-        <label htmlFor="wa">WhatsApp (visível só para quem está logado)</label>
-        <input id="wa" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} />
-      </div>
+      </section>
 
-      <h2 className="mt">Raiz → Presente</h2>
-      <p className="small muted">Conte a origem da sua prática e como ela vive no seu trabalho hoje.</p>
-      <div className="field">
-        <label htmlFor="rt">Título</label>
-        <input id="rt" placeholder="Ex.: Tranças como mapas" value={form.rootsTitle} onChange={(e) => set('rootsTitle', e.target.value)} />
-      </div>
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="ro">Raiz (origem e história)</label>
-          <textarea id="ro" value={form.rootsOrigin} onChange={(e) => set('rootsOrigin', e.target.value)} />
+      <section className="card">
+        <h2>Serviços e preços</h2>
+        <div className="list-editor">
+          {form.services.map((s, i) => (
+            <div key={i} className="item">
+              <input className="input" aria-label="Serviço" placeholder="Serviço" value={s.name} onChange={(e) => setService(i, { name: e.target.value })} />
+              <input className="input" aria-label="Preço" placeholder="Preço (ex.: a partir de R$ 80)" value={s.price} onChange={(e) => setService(i, { price: e.target.value })} />
+              <button type="button" className="btn btn-ghost btn-icon" aria-label="Remover serviço" onClick={() => set('services', form.services.filter((_, j) => j !== i))}>
+                <Icon name="trash" size={17} />
+              </button>
+            </div>
+          ))}
+          <button type="button" className="btn btn-outline btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => set('services', [...form.services, { name: '', price: '' }])}>
+            <Icon name="plus" size={15} /> Adicionar serviço
+          </button>
         </div>
-        <div className="field">
-          <label htmlFor="rp">Presente (seu trabalho hoje)</label>
-          <textarea id="rp" value={form.rootsPresent} onChange={(e) => set('rootsPresent', e.target.value)} />
-        </div>
-      </div>
+      </section>
 
-      <h2 className="mt">Serviços e portfólio</h2>
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="sv">Serviços (um por linha: nome | preço)</label>
-          <textarea id="sv" style={{ minHeight: 130 }} value={form.services} onChange={(e) => set('services', e.target.value)} />
+      <section className="card">
+        <h2>Portfólio</h2>
+        <div className="list-editor">
+          {form.portfolio.map((t, i) => (
+            <div key={i} className="item single">
+              <input className="input" aria-label="Trabalho" placeholder="Nome do trabalho" value={t} onChange={(e) => set('portfolio', form.portfolio.map((x, j) => (i === j ? e.target.value : x)))} />
+              <button type="button" className="btn btn-ghost btn-icon" aria-label="Remover trabalho" onClick={() => set('portfolio', form.portfolio.filter((_, j) => j !== i))}>
+                <Icon name="trash" size={17} />
+              </button>
+            </div>
+          ))}
+          <button type="button" className="btn btn-outline btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => set('portfolio', [...form.portfolio, ''])}>
+            <Icon name="plus" size={15} /> Adicionar trabalho
+          </button>
         </div>
+      </section>
+
+      <section className="card">
+        <h2>Raiz → Presente</h2>
+        <p className="small muted">Conte a origem da sua prática e como ela vive no seu trabalho hoje.</p>
         <div className="field">
-          <label htmlFor="pf">Portfólio (um trabalho por linha)</label>
-          <textarea id="pf" style={{ minHeight: 130 }} value={form.portfolio} onChange={(e) => set('portfolio', e.target.value)} />
+          <label htmlFor="rt">Título</label>
+          <input id="rt" placeholder="Ex.: Tranças como mapas" value={form.rootsTitle} onChange={(e) => set('rootsTitle', e.target.value)} />
         </div>
-      </div>
-      <div className="row">
-        <button className="btn">Salvar perfil</button>
-        {saved && (
-          <span className="success small">
-            <Icon name="check" size={14} /> Perfil salvo
-          </span>
-        )}
+        <div className="form-row">
+          <div className="field">
+            <label htmlFor="ro">Raiz (origem e história)</label>
+            <textarea id="ro" value={form.rootsOrigin} onChange={(e) => set('rootsOrigin', e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="rp">Presente (seu trabalho hoje)</label>
+            <textarea id="rp" value={form.rootsPresent} onChange={(e) => set('rootsPresent', e.target.value)} />
+          </div>
+        </div>
+      </section>
+
+      <div className={`save-bar ${dirty || saved ? 'show' : ''}`}>
+        <span className="small">{saved && !dirty ? 'Vitrine salva.' : dirty ? 'Você tem alterações não salvas.' : 'Tudo salvo.'}</span>
+        <div className="row">
+          {dirty && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setForm(initial)}>
+              Descartar
+            </button>
+          )}
+          <button className="btn btn-sm" disabled={!dirty}>
+            Salvar vitrine
+          </button>
+        </div>
       </div>
     </form>
   )

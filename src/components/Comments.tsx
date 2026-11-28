@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom'
 import type { CommentTarget } from '../types'
 import { useDB } from '../store/db'
 import { useCurrentUser } from '../hooks/useCurrentUser'
-import { addComment } from '../services/social'
+import { addComment, canDeleteComment, deleteComment } from '../services/social'
 import { timeAgo } from '../utils/format'
 import { Avatar, UserLink } from './ui'
+import { Icon } from './Icon'
 
-export function Comments({ targetType, targetId, compact = false }: { targetType: CommentTarget; targetId: string; compact?: boolean }) {
+export function Comments({ targetType, targetId, ownerId, compact = false }: { targetType: CommentTarget; targetId: string; ownerId?: string; compact?: boolean }) {
   const me = useCurrentUser()
   const users = useDB((db) => db.users)
   const comments = useDB((db) => db.comments).filter((c) => c.targetType === targetType && c.targetId === targetId)
   const [text, setText] = useState('')
+  const [confirming, setConfirming] = useState<string | null>(null)
 
   return (
     <div>
@@ -30,6 +32,31 @@ export function Comments({ targetType, targetId, compact = false }: { targetType
                   <span className="muted">· {timeAgo(c.createdAt)}</span>
                 </div>
                 <p>{c.text}</p>
+                {me && canDeleteComment(me, c, ownerId) && (
+                  <div className="comment-actions">
+                    {confirming === c.id ? (
+                      <>
+                        <span className="small muted">Apagar este comentário?</span>
+                        <button
+                          className="link-btn danger"
+                          onClick={() => {
+                            deleteComment(me, c.id)
+                            setConfirming(null)
+                          }}
+                        >
+                          Apagar
+                        </button>
+                        <button className="link-btn" onClick={() => setConfirming(null)}>
+                          Cancelar
+                        </button>
+                      </>
+                    ) : (
+                      <button className="link-btn" onClick={() => setConfirming(c.id)} aria-label="Apagar comentário">
+                        <Icon name="trash" size={14} /> {c.authorId === me.id ? 'Apagar' : 'Remover'}
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           )

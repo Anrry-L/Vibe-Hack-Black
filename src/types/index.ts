@@ -51,6 +51,7 @@ export interface User {
   bio: string
   avatarColor: string
   following: string[] // ids de produtores seguidos
+  interests?: string[] // categorias de interesse (recomendações)
   producer?: ProducerInfo
   createdAt: string
 }

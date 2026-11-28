@@ -55,7 +55,7 @@ export default function EventDetail() {
             )}
           </div>
           <div className="card">
-            <Comments targetType="event" targetId={event.id} />
+            <Comments targetType="event" targetId={event.id} ownerId={event.producerId} />
           </div>
         </div>
 

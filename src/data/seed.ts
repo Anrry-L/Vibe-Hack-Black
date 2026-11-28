@@ -5,7 +5,7 @@ import { addDaysISO } from '../utils/format'
 // Pessoas, negócios e grupos são fictícios. As datas são relativas ao dia
 // em que a demo é aberta, para os eventos sempre aparecerem como futuros.
 
-export const SEED_VERSION = 4
+export const SEED_VERSION = 5
 export const DEMO_PASSWORD = '1234'
 
 const ago = (days: number, hours = 0) => new Date(Date.now() - (days * 24 + hours) * 3600 * 1000).toISOString()
@@ -271,6 +271,7 @@ export function createSeed(): Database {
       avatarColor: '#3E5C76',
       bio: 'Estudante, apaixonada por maracatu e dança afro.',
       following: ['p_tambores', 'p_ara'],
+      interests: ['maracatu', 'danca', 'trajes'],
     }),
     person({ id: 'u_joana', name: 'Joana Ferreira', email: 'joana@tece.app', city: 'Olinda', neighborhood: 'Guadalupe', avatarColor: '#C4532A', following: ['p_dandara', 'p_ewa'] }),
     person({ id: 'u_pedro', name: 'Pedro Henrique Lima', email: 'pedro@tece.app', city: 'Recife', neighborhood: 'Ibura', avatarColor: '#2F6B4F', following: ['p_bira', 'p_tambores'] }),

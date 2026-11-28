@@ -50,7 +50,7 @@ export function PostCard({ post }: { post: Post }) {
       </div>
       {open && (
         <div style={{ marginTop: 8 }}>
-          <Comments targetType="post" targetId={post.id} compact />
+          <Comments targetType="post" targetId={post.id} ownerId={post.producerId} compact />
         </div>
       )}
     </article>

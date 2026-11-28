@@ -1,5 +1,5 @@
 import { updateDB, uid } from '../store/db'
-import type { CommentTarget, Post, Review, User } from '../types'
+import type { Comment, CommentTarget, Post, Review, User } from '../types'
 import { getPlan } from '../config/plans'
 import { PermissionError } from './events'
 
@@ -71,4 +71,24 @@ export function ratingOf(producerId: string, reviews: Review[]) {
   const list = reviews.filter((r) => r.producerId === producerId)
   const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0
   return { avg, count: list.length }
+}
+
+/**
+ * Apaga um comentário. Pode apagar: quem escreveu, ou o produtor dono do
+ * evento/post onde o comentário foi feito (moderação do próprio espaço).
+ */
+export function canDeleteComment(user: User | undefined, comment: Comment, contentOwnerId?: string) {
+  if (!user) return false
+  return comment.authorId === user.id || (!!contentOwnerId && contentOwnerId === user.id)
+}
+
+export function deleteComment(user: User, commentId: string) {
+  updateDB((db) => {
+    const c = db.comments.find((x) => x.id === commentId)
+    if (!c) return
+    const owner =
+      c.targetType === 'event' ? db.events.find((e) => e.id === c.targetId)?.producerId : db.posts.find((p) => p.id === c.targetId)?.producerId
+    if (!canDeleteComment(user, c, owner)) throw new PermissionError('Você não pode apagar este comentário.')
+    db.comments = db.comments.filter((x) => x.id !== commentId)
+  })
 }

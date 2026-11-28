@@ -2,7 +2,7 @@ import { getDB, updateDB, uid } from '../store/db'
 import type { Role, User } from '../types'
 import { DEFAULT_CULTURE } from '../config/cultures'
 
-const AVATAR_COLORS = ['#C4532A', '#2F6B4F', '#E0A526', '#7A3E2B', '#3E5C76', '#8C4A6B']
+import { AVATAR_COLORS } from '../config/avatarColors'
 
 export interface SignupInput {
   name: string
