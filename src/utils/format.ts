@@ -11,11 +11,12 @@ export function addDaysISO(days: number) {
 
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short' }) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('pt-BR', opts)
+  return new Date(y, m - 1, d).toLocaleDateString('pt-BR', opts).replace('.', '')
 }
 
 export function formatWeekday(iso: string) {
-  return formatDate(iso, { weekday: 'long', day: '2-digit', month: 'long' })
+  const s = formatDate(iso, { weekday: 'long', day: '2-digit', month: 'long' })
+  return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
 export function formatPrice(price: number) {

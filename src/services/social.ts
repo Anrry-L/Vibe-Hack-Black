@@ -15,7 +15,7 @@ export function canPost(user: User | undefined): { ok: boolean; reason?: string 
   return { ok: true }
 }
 
-export function createPost(user: User, input: Pick<Post, 'text' | 'emoji' | 'category'>) {
+export function createPost(user: User, input: Pick<Post, 'text' | 'category'>) {
   const check = canPost(user)
   if (!check.ok) throw new PermissionError(check.reason)
   updateDB((db) => {

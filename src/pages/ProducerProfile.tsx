@@ -13,7 +13,9 @@ import { RootsSection } from '../components/RootsSection'
 import { EventCard } from '../components/EventCard'
 import { PostCard } from '../components/PostCard'
 import { ProducerCard } from '../components/ProducerCard'
-import { Avatar, CategoryChip, EmptyState, Stars, VerifiedBadge, coverStyle } from '../components/ui'
+import { Avatar, CategoryChip, EmptyState, Meta, Stars, VerifiedBadge } from '../components/ui'
+import { Thumb } from '../components/Thumb'
+import { Icon } from '../components/Icon'
 
 type Tab = 'sobre' | 'agenda' | 'portfolio' | 'publicacoes' | 'avaliacoes' | 'conexoes'
 
@@ -29,7 +31,7 @@ export default function ProducerProfile() {
   const producer = users.find((u) => u.id === id && u.role === 'producer')
   if (!producer?.producer) {
     return (
-      <EmptyState emoji="🔍" title="Perfil não encontrado">
+      <EmptyState title="Perfil não encontrado">
         <Link to="/produtores">Ver produtores</Link>
       </EmptyState>
     )
@@ -58,18 +60,14 @@ export default function ProducerProfile() {
   return (
     <div className="two-col">
       <div className="stack">
-        <div className="card">
-          <div className="profile-banner" style={coverStyle(p.category + producer.id)} />
+        <div className="card profile-card">
+          <div className="profile-banner">
+            <Thumb category={p.category} seed={producer.id} label={producer.name} />
+          </div>
+          <div className="profile-body">
           <div className="profile-head">
             <Avatar user={producer} size={96} />
-            <div style={{ flex: 1, minWidth: 200, paddingBottom: 4 }}>
-              <div className="row" style={{ gap: 8 }}>
-                <h1 style={{ margin: 0, fontSize: '1.6rem' }}>{producer.name}</h1>
-                {plan && plan.id !== 'raiz' && <span className="badge-plan">{plan.name}</span>}
-              </div>
-              <VerifiedBadge status={p.verification} showPending={isMe} />
-            </div>
-            <div className="row">
+            <div className="actions">
               {isMe ? (
                 <Link to="/painel" className="btn btn-outline btn-sm">
                   Editar no painel
@@ -77,28 +75,37 @@ export default function ProducerProfile() {
               ) : me ? (
                 <>
                   <button className={`btn btn-sm ${following ? 'btn-outline' : ''}`} onClick={() => toggleFollow(me.id, producer.id)}>
-                    {following ? '✔ Seguindo' : '+ Seguir'}
+                    <Icon name={following ? 'check' : 'plus'} size={16} /> {following ? 'Seguindo' : 'Seguir'}
                   </button>
                   {me.role === 'producer' && (
-                    <button className="btn btn-sm btn-ghost" onClick={() => toggleConnection(me.id, producer.id)}>
-                      {connected ? '🤝 Conectado' : '🤝 Conectar'}
+                    <button className="btn btn-sm btn-outline" onClick={() => toggleConnection(me.id, producer.id)}>
+                      <Icon name={connected ? 'check' : 'link'} size={16} /> {connected ? 'Conectado' : 'Conectar'}
                     </button>
                   )}
                 </>
               ) : (
                 <Link to="/entrar" className="btn btn-sm">
-                  + Seguir
+                  <Icon name="plus" size={16} /> Seguir
                 </Link>
               )}
             </div>
           </div>
-          <p style={{ fontSize: '1.05rem', marginBottom: 6 }}>{p.headline}</p>
-          <div className="row small muted">
-            <span>📍 {producer.neighborhood}, {producer.city}</span>
-            <span>· {followers.length} seguidores</span>
-            <span>· {connections.length} conexões</span>
+          <div className="profile-title">
+            <div className="row" style={{ gap: 10 }}>
+              <h1>{producer.name}</h1>
+              {plan && plan.id !== 'raiz' && <span className="badge-plan">{plan.name}</span>}
+            </div>
+            <VerifiedBadge status={p.verification} showPending={isMe} />
           </div>
-          <div className="row" style={{ marginTop: 10 }}>
+          <p style={{ fontSize: '1.05rem', margin: '10px 0 8px' }}>{p.headline}</p>
+          <div className="meta-list">
+            <Meta icon="pin">
+              {producer.neighborhood}, {producer.city}
+            </Meta>
+            <Meta icon="users">{followers.length} seguidores</Meta>
+            <Meta icon="link">{connections.length} conexões</Meta>
+          </div>
+          <div className="row" style={{ marginTop: 12 }}>
             <CategoryChip id={p.category} />
             <span className="chip">{getCulture(p.culture)?.name}</span>
             <Stars value={avg} count={count} />
@@ -119,9 +126,9 @@ export default function ProducerProfile() {
               {p.services.length > 0 && (
                 <section>
                   <h2>Serviços e ofertas</h2>
-                  <div className="stack" style={{ gap: 8 }}>
+                  <div>
                     {p.services.map((s) => (
-                      <div key={s.name} className="row between" style={{ borderBottom: '1px solid var(--c-border)', paddingBottom: 8 }}>
+                      <div key={s.name} className="service-row">
                         <span>{s.name}</span>
                         <strong>{s.price}</strong>
                       </div>
@@ -135,8 +142,16 @@ export default function ProducerProfile() {
                   {p.territory}
                 </p>
                 <div className="row small" style={{ marginTop: 8 }}>
-                  {p.instagram && <span className="chip">📷 {p.instagram}</span>}
-                  {p.whatsapp && me && <span className="chip">📱 {p.whatsapp}</span>}
+                  {p.instagram && (
+                    <span className="chip">
+                      <Icon name="camera" size={14} /> {p.instagram}
+                    </span>
+                  )}
+                  {p.whatsapp && me && (
+                    <span className="chip">
+                      <Icon name="phone" size={14} /> {p.whatsapp}
+                    </span>
+                  )}
                 </div>
               </section>
             </div>
@@ -150,23 +165,21 @@ export default function ProducerProfile() {
                 ))}
               </div>
             ) : (
-              <EmptyState emoji="📅" title="Nenhum evento agendado" />
+              <EmptyState icon="calendar" title="Nenhum evento agendado" />
             ))}
 
           {tab === 'portfolio' &&
             (p.portfolio.length ? (
               <div className="grid grid-3">
                 {p.portfolio.map((item) => (
-                  <div key={item.title}>
-                    <div className="event-cover" style={coverStyle(item.title)}>
-                      {item.emoji}
-                    </div>
+                  <div key={item.title} className="portfolio-item">
+                    <Thumb category={p.category} seed={item.title} label={item.title} />
                     <strong className="small">{item.title}</strong>
                   </div>
                 ))}
               </div>
             ) : (
-              <EmptyState emoji="🖼️" title="Portfólio vazio" />
+              <EmptyState icon="camera" title="Portfólio vazio" />
             ))}
 
           {tab === 'publicacoes' &&
@@ -177,7 +190,7 @@ export default function ProducerProfile() {
                 ))}
               </div>
             ) : (
-              <EmptyState emoji="📝" title="Nenhuma publicação ainda" />
+              <EmptyState icon="comment" title="Nenhuma publicação ainda" />
             ))}
 
           {tab === 'avaliacoes' && (
@@ -200,7 +213,7 @@ export default function ProducerProfile() {
                   </div>
                 )
               })}
-              {!myReviews.length && <EmptyState emoji="⭐" title="Ainda sem avaliações" />}
+              {!myReviews.length && <EmptyState icon="star" title="Ainda sem avaliações" />}
             </div>
           )}
 
@@ -212,12 +225,13 @@ export default function ProducerProfile() {
                 ))}
               </div>
             ) : (
-              <EmptyState emoji="🤝" title="Nenhuma conexão ainda" />
+              <EmptyState icon="users" title="Nenhuma conexão ainda" />
             ))}
+          </div>
         </div>
       </div>
 
-      <aside className="stack" style={{ position: 'sticky', top: 90 }}>
+      <aside className="stack sticky">
         {!isMe && <RequestBox producerId={producer.id} />}
         <div className="card">
           <h3>Seguidores</h3>
@@ -255,7 +269,7 @@ function ReviewForm({ producerId }: { producerId: string }) {
       <div className="star-input">
         {[1, 2, 3, 4, 5].map((n) => (
           <button type="button" key={n} className={n <= rating ? 'on' : ''} onClick={() => setRating(n)} aria-label={`${n} estrelas`}>
-            ★
+            <Icon name="star" size={26} filled />
           </button>
         ))}
       </div>

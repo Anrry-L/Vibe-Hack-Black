@@ -22,7 +22,7 @@ export default function Login() {
     <div style={{ maxWidth: 440, margin: '0 auto' }}>
       <div className="card">
         <div className="center" style={{ marginBottom: 16 }}>
-          <Logo size={44} />
+          <Logo height={64} />
           <h1 style={{ marginTop: 12, fontSize: '1.5rem' }}>Entrar na TECE</h1>
         </div>
         {error && <div className="error">{error}</div>}

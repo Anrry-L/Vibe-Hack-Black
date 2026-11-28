@@ -14,6 +14,7 @@ import { ACCESSIBILITY } from '../config/accessibility'
 import { formatDate, formatPrice, timeAgo, todayISO } from '../utils/format'
 import type { ServiceRequest, User } from '../types'
 import { Avatar, EmptyState, Stars, VerifiedBadge } from '../components/ui'
+import { Icon } from '../components/Icon'
 
 type Tab = 'resumo' | 'pedidos' | 'eventos' | 'perfil'
 
@@ -25,7 +26,9 @@ export default function Dashboard() {
   if (!plan) {
     return (
       <div className="card center" style={{ maxWidth: 560, margin: '0 auto' }}>
-        <div style={{ fontSize: '3rem' }}>🔒</div>
+        <div className="empty-icon" style={{ margin: '0 auto 12px' }}>
+          <Icon name="lock" size={26} />
+        </div>
         <h1>Ative seu perfil de Produtor</h1>
         <p className="muted">Para publicar eventos e receber pedidos, escolha um plano. O plano Raiz é gratuito.</p>
         <Link to="/planos" className="btn">
@@ -92,7 +95,7 @@ function Overview({ me, goTo }: { me: User; goTo: (t: Tab) => void }) {
 
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="grid grid-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}>
+      <div className="grid grid-stats">
         <div className="stat">
           <span className="small muted">Pedidos novos</span>
           <strong>{newReq}</strong>
@@ -143,7 +146,9 @@ function Overview({ me, goTo }: { me: User; goTo: (t: Tab) => void }) {
           </div>
           <div className="card">
             <h3>Selo de verificação</h3>
-            {verification === 'verified' && <p className="success">✔ Seu perfil é verificado pela curadoria da TECE.</p>}
+            {verification === 'verified' && <p className="success">
+                <Icon name="verified" size={16} /> Seu perfil é verificado pela curadoria da TECE.
+              </p>}
             {verification === 'pending' && <p className="notice small">Solicitação em análise pela curadoria da comunidade.</p>}
             {verification === 'none' &&
               (plan.limits.canRequestVerification ? (
@@ -187,7 +192,7 @@ function Requests({ me }: { me: User }) {
   const users = useDB((db) => db.users)
   const requests = useDB((db) => db.requests).filter((r) => r.producerId === me.id)
   const [replies, setReplies] = useState<Record<string, string>>({})
-  if (!requests.length) return <EmptyState emoji="📨" title="Nenhum pedido ainda" />
+  if (!requests.length) return <EmptyState icon="inbox" title="Nenhum pedido ainda" />
   return (
     <div className="stack">
       {requests.map((r) => {
@@ -205,7 +210,9 @@ function Requests({ me }: { me: User }) {
                 </div>
               </div>
               <div className="row">
-                <span className="chip">{r.type === 'orcamento' ? '💰 Orçamento' : '✋ Interesse'}</span>
+                <span className="chip">
+                  <Icon name={r.type === 'orcamento' ? 'money' : 'hand'} size={14} /> {r.type === 'orcamento' ? 'Orçamento' : 'Interesse'}
+                </span>
                 <span className={`status status-${r.status}`}>{r.status}</span>
               </div>
             </div>
@@ -313,7 +320,6 @@ function MyEvents({ me }: { me: User }) {
                 ...form,
                 culture: me.producer!.culture,
                 price: Number(form.price) || 0,
-                emoji: CATEGORIES.find((c) => c.id === form.category)?.emoji ?? '✨',
               })
               navigate(`/evento/${ev.id}`)
             } catch (err) {
@@ -336,7 +342,7 @@ function MyEvents({ me }: { me: User }) {
               <select id="c" value={form.category} onChange={(e) => set('category', e.target.value)}>
                 {CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.emoji} {c.name}
+                    {c.name}
                   </option>
                 ))}
               </select>
@@ -413,11 +419,11 @@ function MyEvents({ me }: { me: User }) {
               <div>
                 <Link to={`/evento/${e.id}`}>
                   <strong>
-                    {e.emoji} {e.title}
+                    {e.title}
                   </strong>
                 </Link>
                 <div className="small muted">
-                  {formatDate(e.date)} · {e.time} · {e.neighborhood} · {formatPrice(e.price)} · 🙋🏾 {e.going.length}
+                  {formatDate(e.date)} · {e.time} · {e.neighborhood} · {formatPrice(e.price)} · {e.going.length} confirmados
                   {e.date < todayISO() && ' · encerrado'}
                 </div>
               </div>
@@ -428,7 +434,7 @@ function MyEvents({ me }: { me: User }) {
           ))}
         </div>
       ) : (
-        !showForm && <EmptyState emoji="📅" title="Você ainda não publicou eventos" />
+        !showForm && <EmptyState icon="calendar" title="Você ainda não publicou eventos" />
       )}
     </div>
   )
@@ -450,7 +456,7 @@ function EditProfile({ me }: { me: User }) {
     rootsOrigin: p.roots.origin,
     rootsPresent: p.roots.present,
     services: p.services.map((s) => `${s.name} | ${s.price}`).join('\n'),
-    portfolio: p.portfolio.map((s) => `${s.emoji} ${s.title}`).join('\n'),
+    portfolio: p.portfolio.map((s) => s.title).join('\n'),
   })
   const set = (k: keyof typeof form, v: string) => {
     setSaved(false)
@@ -480,11 +486,7 @@ function EditProfile({ me }: { me: User }) {
             .split('\n')
             .map((l) => l.trim())
             .filter(Boolean)
-            .map((l) => {
-              const [first, ...rest] = [...l]
-              const isEmoji = /\p{Extended_Pictographic}/u.test(first)
-              return isEmoji ? { emoji: first, title: rest.join('').trim() } : { emoji: '✨', title: l }
-            }),
+            .map((title) => ({ title })),
         })
         setSaved(true)
       }}
@@ -510,7 +512,7 @@ function EditProfile({ me }: { me: User }) {
           <select id="cat" value={form.category} onChange={(e) => set('category', e.target.value)}>
             {CATEGORIES.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.emoji} {c.name}
+                {c.name}
               </option>
             ))}
           </select>
@@ -565,13 +567,17 @@ function EditProfile({ me }: { me: User }) {
           <textarea id="sv" style={{ minHeight: 130 }} value={form.services} onChange={(e) => set('services', e.target.value)} />
         </div>
         <div className="field">
-          <label htmlFor="pf">Portfólio (um por linha, comece com um emoji)</label>
+          <label htmlFor="pf">Portfólio (um trabalho por linha)</label>
           <textarea id="pf" style={{ minHeight: 130 }} value={form.portfolio} onChange={(e) => set('portfolio', e.target.value)} />
         </div>
       </div>
       <div className="row">
         <button className="btn">Salvar perfil</button>
-        {saved && <span className="success small">✔ Perfil salvo</span>}
+        {saved && (
+          <span className="success small">
+            <Icon name="check" size={14} /> Perfil salvo
+          </span>
+        )}
       </div>
     </form>
   )

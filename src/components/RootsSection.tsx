@@ -1,21 +1,23 @@
 import type { RootsSection as Roots } from '../types'
+import { Icon } from './Icon'
 
 export function RootsSection({ roots }: { roots: Roots }) {
   if (!roots.origin && !roots.present) return null
   return (
     <section>
-      <h2>Raiz → Presente{roots.title ? `: ${roots.title}` : ''}</h2>
+      <span className="eyebrow">Raiz → Presente</span>
+      <h2 style={{ marginTop: 4 }}>{roots.title || 'A história por trás do trabalho'}</h2>
       <div className="roots">
         <div className="panel raiz">
           <div className="panel-label">Raiz</div>
-          <p style={{ margin: '6px 0 0' }}>{roots.origin}</p>
+          <p>{roots.origin}</p>
         </div>
-        <div className="arrow">→</div>
+        <div className="arrow">
+          <Icon name="arrowRight" size={26} />
+        </div>
         <div className="panel presente">
-          <div className="panel-label" style={{ color: 'var(--c-primary)' }}>
-            Presente
-          </div>
-          <p style={{ margin: '6px 0 0' }}>{roots.present}</p>
+          <div className="panel-label">Presente</div>
+          <p>{roots.present}</p>
         </div>
       </div>
     </section>

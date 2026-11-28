@@ -5,7 +5,10 @@ import { useDB } from '../store/db'
 import { useCurrentUser } from '../hooks/useCurrentUser'
 import { toggleLike } from '../services/social'
 import { timeAgo } from '../utils/format'
+import { getCategory } from '../config/categories'
 import { Avatar, CategoryChip, VerifiedBadge } from './ui'
+import { Icon } from './Icon'
+import { Thumb } from './Thumb'
 import { Comments } from './Comments'
 
 export function PostCard({ post }: { post: Post }) {
@@ -18,7 +21,7 @@ export function PostCard({ post }: { post: Post }) {
 
   return (
     <article className="card">
-      <div className="row">
+      <div className="row nowrap" style={{ gap: 12 }}>
         <Avatar user={author} size={44} />
         <div style={{ flex: 1 }}>
           <div className="row" style={{ gap: 6 }}>
@@ -31,21 +34,18 @@ export function PostCard({ post }: { post: Post }) {
             {author.neighborhood}, {author.city} · {timeAgo(post.createdAt)}
           </div>
         </div>
-        <CategoryChip id={post.category} />
+        <span className="hide-mobile">
+          <CategoryChip id={post.category} />
+        </span>
       </div>
-      <p style={{ whiteSpace: 'pre-wrap', marginBottom: 0 }}>{post.text}</p>
-      {post.emoji && <div className="post-media">{post.emoji}</div>}
-      <div className="row" style={{ borderTop: '1px solid var(--c-border)', paddingTop: 10 }}>
-        <button
-          className="btn btn-ghost btn-sm"
-          disabled={!me}
-          onClick={() => me && toggleLike(me.id, post.id)}
-          style={{ color: liked ? 'var(--c-primary)' : undefined }}
-        >
-          {liked ? '🤎' : '🤍'} {post.likes.length}
+      <p className="post-text">{post.text}</p>
+      <Thumb category={post.category} seed={post.id} label={getCategory(post.category)?.name} />
+      <div className="post-actions">
+        <button className={`btn btn-ghost btn-sm ${liked ? 'liked' : ''}`} disabled={!me} onClick={() => me && toggleLike(me.id, post.id)} aria-pressed={liked}>
+          <Icon name="heart" size={17} filled={liked} /> {post.likes.length}
         </button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setOpen((o) => !o)}>
-          💬 {commentCount} {commentCount === 1 ? 'comentário' : 'comentários'}
+        <button className="btn btn-ghost btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <Icon name="comment" size={17} /> {commentCount} {commentCount === 1 ? 'comentário' : 'comentários'}
         </button>
       </div>
       {open && (

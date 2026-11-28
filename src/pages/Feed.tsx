@@ -16,8 +16,8 @@ export default function Feed() {
   return (
     <div className="two-col">
       <div className="stack">
-        <div className="row between">
-          <h1 style={{ margin: 0 }}>Feed</h1>
+        <div className="page-head" style={{ marginBottom: 0 }}>
+          <h1>Feed</h1>
           {me && (
             <div className="row">
               <button className={`chip ${!onlyFollowing ? 'active' : ''}`} onClick={() => setOnlyFollowing(false)}>
@@ -30,9 +30,9 @@ export default function Feed() {
           )}
         </div>
         <Composer />
-        {visible.length ? visible.map((p) => <PostCard key={p.id} post={p} />) : <EmptyState emoji="🌱" title="Nada por aqui ainda" />}
+        {visible.length ? visible.map((p) => <PostCard key={p.id} post={p} />) : <EmptyState icon="comment" title="Nada por aqui ainda" />}
       </div>
-      <aside className="card">
+      <aside className="card sticky">
         <h3>Como funciona o feed</h3>
         <p className="small muted">
           Só <strong>Produtores Culturais</strong> publicam. Assim o feed é sempre de quem faz a cultura acontecer. O público comenta, curte e segue.
@@ -69,11 +69,11 @@ function Composer() {
       className="card"
       onSubmit={(e) => {
         e.preventDefault()
-        createPost(me, { text: text.trim(), category, emoji: CATEGORIES.find((c) => c.id === category)?.emoji ?? '' })
+        createPost(me, { text: text.trim(), category })
         setText('')
       }}
     >
-      <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
+      <div className="row nowrap" style={{ alignItems: 'flex-start' }}>
         <Avatar user={me} size={40} />
         <textarea
           className="input"
@@ -87,7 +87,7 @@ function Composer() {
         <select className="input" style={{ maxWidth: 240 }} value={category} onChange={(e) => setCategory(e.target.value)}>
           {CATEGORIES.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.emoji} {c.name}
+              {c.name}
             </option>
           ))}
         </select>

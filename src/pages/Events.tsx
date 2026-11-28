@@ -76,7 +76,7 @@ export default function Events() {
             <option value="">Todas</option>
             {CATEGORIES.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.emoji} {c.name}
+                {c.name}
               </option>
             ))}
           </select>
@@ -120,8 +120,8 @@ export default function Events() {
       </aside>
 
       <section>
-        <div className="row between" style={{ marginBottom: 16 }}>
-          <h1 style={{ margin: 0 }}>Eventos</h1>
+        <div className="page-head">
+          <h1>Eventos</h1>
           <span className="muted">
             {results.length} {results.length === 1 ? 'resultado' : 'resultados'}
           </span>
@@ -134,7 +134,7 @@ export default function Events() {
           </div>
         ) : (
           <div className="card">
-            <EmptyState emoji="🧺" title="Nenhum evento encontrado">
+            <EmptyState icon="search" title="Nenhum evento encontrado">
               <p>Tente remover algum filtro ou buscar por outro termo.</p>
             </EmptyState>
           </div>

@@ -30,7 +30,7 @@ export default function MyAccount() {
             </div>
           ) : (
             <div className="card">
-              <EmptyState emoji="📅" title="Nenhum evento confirmado">
+              <EmptyState icon="calendar" title="Nenhum evento confirmado">
                 <Link to="/eventos" className="btn btn-sm">
                   Descobrir eventos
                 </Link>
@@ -84,12 +84,12 @@ export default function MyAccount() {
           )}
         </section>
       </div>
-      <aside className="card">
+      <aside className="card sticky">
         <div className="center">
           <Avatar user={me} size={80} />
           <h2 style={{ marginTop: 10 }}>{me.name}</h2>
           <div className="muted small">
-            📍 {me.neighborhood}, {me.city}
+            {me.neighborhood}, {me.city}
           </div>
           <span className="chip mt">Conta de público · gratuita</span>
         </div>
@@ -106,7 +106,7 @@ export default function MyAccount() {
             <textarea id="bio" value={bio} onChange={(e) => (setBio(e.target.value), setSaved(false))} />
           </div>
           <button className="btn btn-sm btn-block">Salvar</button>
-          {saved && <p className="success small">✔ Salvo</p>}
+          {saved && <p className="success small" style={{ marginTop: 10 }}>Salvo</p>}
         </form>
       </aside>
     </div>

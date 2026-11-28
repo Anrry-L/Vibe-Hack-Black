@@ -24,11 +24,15 @@ export default function Producers() {
 
   return (
     <>
-      <h1>Produtores culturais</h1>
-      <p className="muted">Trancistas, ateliês, grupos, mestres, cozinheiras e feiras da cultura afro-brasileira.</p>
-      <div className="card row" style={{ marginBottom: 20 }}>
-        <input className="input" style={{ maxWidth: 260 }} placeholder="Buscar por nome ou bairro" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="input" style={{ maxWidth: 200 }} value={city} onChange={(e) => setCity(e.target.value)}>
+      <div className="page-head">
+        <div>
+          <h1>Produtores culturais</h1>
+          <p className="muted">Trancistas, ateliês, grupos, mestres, cozinheiras e feiras da cultura afro-brasileira.</p>
+        </div>
+      </div>
+      <div className="card row" style={{ marginBottom: 16 }}>
+        <input className="input" style={{ flex: '1 1 220px' }} placeholder="Buscar por nome ou bairro" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select className="input" style={{ flex: '1 1 180px' }} value={city} onChange={(e) => setCity(e.target.value)}>
           <option value="">Todas as cidades</option>
           {CITIES.map((c) => (
             <option key={c}>{c}</option>
@@ -38,13 +42,13 @@ export default function Producers() {
           <input type="checkbox" checked={verifiedOnly} onChange={(e) => setVerifiedOnly(e.target.checked)} /> Só verificados
         </label>
       </div>
-      <div className="row" style={{ marginBottom: 20 }}>
+      <div className="chip-row scroll-mobile" style={{ marginBottom: 20 }}>
         <button className={`chip ${category === '' ? 'active' : ''}`} onClick={() => setCategory('')}>
           Todas
         </button>
         {CATEGORIES.map((c) => (
           <button key={c.id} className={`chip ${category === c.id ? 'active' : ''}`} onClick={() => setCategory(c.id)}>
-            {c.emoji} {c.name}
+            {c.name}
           </button>
         ))}
       </div>
@@ -55,7 +59,7 @@ export default function Producers() {
           ))}
         </div>
       ) : (
-        <EmptyState emoji="🧵" title="Nenhum produtor encontrado" />
+        <EmptyState icon="users" title="Nenhum produtor encontrado" />
       )}
     </>
   )

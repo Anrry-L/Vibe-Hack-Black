@@ -5,7 +5,7 @@ import { addDaysISO } from '../utils/format'
 // Pessoas, negócios e grupos são fictícios. As datas são relativas ao dia
 // em que a demo é aberta, para os eventos sempre aparecerem como futuros.
 
-export const SEED_VERSION = 3
+export const SEED_VERSION = 4
 export const DEMO_PASSWORD = '1234'
 
 const ago = (days: number, hours = 0) => new Date(Date.now() - (days * 24 + hours) * 3600 * 1000).toISOString()
@@ -39,10 +39,10 @@ export function createSeed(): Database {
           { name: 'Oficina de tranças (grupo)', price: 'R$ 45 por pessoa' },
         ],
         portfolio: [
-          { title: 'Nagô com fios dourados', emoji: '✨' },
-          { title: 'Box braids longas', emoji: '💇🏾‍♀️' },
-          { title: 'Penteado para casamento', emoji: '👰🏾' },
-          { title: 'Tranças infantis', emoji: '🧒🏾' },
+          { title: 'Nagô com fios dourados' },
+          { title: 'Box braids longas' },
+          { title: 'Penteado para casamento' },
+          { title: 'Tranças infantis' },
         ],
         territory: 'Zona Norte do Recife e Olinda',
         verification: 'verified',
@@ -79,9 +79,9 @@ export function createSeed(): Database {
           { name: 'Oficina de amarração de turbante', price: 'R$ 35' },
         ],
         portfolio: [
-          { title: 'Coleção Ojá', emoji: '🧣' },
-          { title: 'Figurinos de maracatu', emoji: '👑' },
-          { title: 'Batas em tecido wax', emoji: '👗' },
+          { title: 'Coleção Ojá' },
+          { title: 'Figurinos de maracatu' },
+          { title: 'Batas em tecido wax' },
         ],
         territory: 'Recife, entregas para todo o Brasil',
         verification: 'verified',
@@ -116,9 +116,9 @@ export function createSeed(): Database {
           { name: 'Apresentação em eventos', price: 'sob orçamento' },
         ],
         portfolio: [
-          { title: 'Espetáculo Ori', emoji: '🌕' },
-          { title: 'Aulão na praça', emoji: '💃🏾' },
-          { title: 'Formação de jovens', emoji: '🌱' },
+          { title: 'Espetáculo Ori' },
+          { title: 'Aulão na praça' },
+          { title: 'Formação de jovens' },
         ],
         territory: 'Centro do Recife',
         verification: 'verified',
@@ -152,8 +152,8 @@ export function createSeed(): Database {
           { name: 'Cortejo para eventos', price: 'sob orçamento' },
         ],
         portfolio: [
-          { title: 'Cortejo de carnaval', emoji: '👑' },
-          { title: 'Batuque na ladeira', emoji: '🥁' },
+          { title: 'Cortejo de carnaval' },
+          { title: 'Batuque na ladeira' },
         ],
         territory: 'Zona Norte do Recife',
         verification: 'pending',
@@ -184,8 +184,8 @@ export function createSeed(): Database {
         headline: 'Feira de afroempreendedores todo mês no Recife Antigo',
         services: [{ name: 'Estande para expositor', price: 'R$ 80 por edição' }],
         portfolio: [
-          { title: '12ª edição', emoji: '🛍️' },
-          { title: 'Praça de alimentação', emoji: '🍲' },
+          { title: '12ª edição' },
+          { title: 'Praça de alimentação' },
         ],
         territory: 'Recife Antigo',
         verification: 'verified',
@@ -215,7 +215,7 @@ export function createSeed(): Database {
         culture: 'afro-brasileira',
         headline: 'Capoeira angola para todas as idades',
         services: [{ name: 'Mensalidade', price: 'R$ 60' }],
-        portfolio: [{ title: 'Roda de sábado', emoji: '🤸🏾' }],
+        portfolio: [{ title: 'Roda de sábado' }],
         territory: 'Várzea e UFPE',
         verification: 'none',
         roots: {
@@ -246,8 +246,8 @@ export function createSeed(): Database {
           { name: 'Oficina de acarajé', price: 'R$ 70' },
         ],
         portfolio: [
-          { title: 'Acarajé e abará', emoji: '🍤' },
-          { title: 'Buffet de casamento', emoji: '🍲' },
+          { title: 'Acarajé e abará' },
+          { title: 'Buffet de casamento' },
         ],
         territory: 'Olinda e Recife',
         verification: 'verified',
@@ -299,7 +299,6 @@ export function createSeed(): Database {
       time: '14:00',
       price: 45,
       accessibility: ['cadeirante', 'transporte'],
-      emoji: '💇🏾‍♀️',
       going: ['u_joana', 'u_luiza'],
     }),
     ev({
@@ -316,7 +315,6 @@ export function createSeed(): Database {
       time: '19:00',
       price: 0,
       accessibility: ['infantil'],
-      emoji: '🥁',
       going: ['u_ana', 'u_pedro'],
     }),
     ev({
@@ -333,7 +331,6 @@ export function createSeed(): Database {
       time: '09:00',
       price: 0,
       accessibility: ['cadeirante', 'libras', 'infantil', 'transporte'],
-      emoji: '💃🏾',
       going: ['u_ana', 'u_marcos'],
     }),
     ev({
@@ -350,7 +347,6 @@ export function createSeed(): Database {
       time: '15:00',
       price: 0,
       accessibility: ['cadeirante', 'infantil', 'transporte'],
-      emoji: '🛍️',
       going: ['u_luiza', 'u_joana', 'u_ana'],
     }),
     ev({
@@ -367,7 +363,6 @@ export function createSeed(): Database {
       time: '10:00',
       price: 35,
       accessibility: ['transporte'],
-      emoji: '🧣',
       going: ['u_joana'],
     }),
     ev({
@@ -384,7 +379,6 @@ export function createSeed(): Database {
       time: '20:00',
       price: 30,
       accessibility: ['cadeirante', 'libras', 'audiodescricao'],
-      emoji: '🌕',
       going: ['u_marcos'],
     }),
     ev({
@@ -400,7 +394,6 @@ export function createSeed(): Database {
       time: '16:00',
       price: 0,
       accessibility: ['infantil'],
-      emoji: '🤸🏾',
       going: ['u_pedro'],
     }),
     ev({
@@ -416,7 +409,6 @@ export function createSeed(): Database {
       time: '09:30',
       price: 70,
       accessibility: [],
-      emoji: '🍤',
       going: [],
     }),
     ev({
@@ -432,7 +424,6 @@ export function createSeed(): Database {
       time: '15:00',
       price: 40,
       accessibility: ['infantil'],
-      emoji: '🪘',
       going: [],
     }),
   ]
@@ -441,8 +432,7 @@ export function createSeed(): Database {
     {
       id: 'p1',
       producerId: 'p_dandara',
-      text: 'Abri agenda para dezembro! Box braids, fulani e nagô. Quem quiser garantir o horário para as festas, manda pedido de orçamento pelo meu perfil aqui na TECE. 🤎',
-      emoji: '💇🏾‍♀️',
+      text: 'Abri agenda para dezembro! Box braids, fulani e nagô. Quem quiser garantir o horário para as festas, manda pedido de orçamento pelo meu perfil aqui na TECE.',
       category: 'trancas',
       likes: ['u_joana', 'u_luiza', 'u_ana'],
       createdAt: ago(0, 3),
@@ -451,7 +441,6 @@ export function createSeed(): Database {
       id: 'p2',
       producerId: 'p_ewa',
       text: 'Nova coleção Ojá chegando: turbantes em tecido wax costurados aqui em Santo Amaro por cinco costureiras da comunidade. Cada peça vem com o significado da estampa.',
-      emoji: '🧣',
       category: 'trajes',
       likes: ['u_joana'],
       createdAt: ago(1, 2),
@@ -460,7 +449,6 @@ export function createSeed(): Database {
       id: 'p3',
       producerId: 'p_tambores',
       text: 'Ensaio aberto nesta semana! O baque não para depois do carnaval. Traga a família, tem espaço para as crianças experimentarem os tambores.',
-      emoji: '🥁',
       category: 'maracatu',
       likes: ['u_ana', 'u_pedro'],
       createdAt: ago(1, 8),
@@ -469,7 +457,6 @@ export function createSeed(): Database {
       id: 'p4',
       producerId: 'p_ara',
       text: 'Bastidores do espetáculo "Ori". Três meses de criação com 14 jovens bailarinos formados no coletivo. Ingressos já disponíveis.',
-      emoji: '🌕',
       category: 'danca',
       likes: ['u_marcos', 'u_ana'],
       createdAt: ago(2),
@@ -478,7 +465,6 @@ export function createSeed(): Database {
       id: 'p5',
       producerId: 'p_ayo',
       text: 'Inscrições abertas para expositores da próxima edição do Mercado Ayó. Prioridade para quem está começando e para negócios da periferia.',
-      emoji: '🛍️',
       category: 'feira',
       likes: ['u_luiza'],
       createdAt: ago(3),
@@ -486,7 +472,7 @@ export function createSeed(): Database {
   ]
 
   const comments: Comment[] = [
-    { id: 'c1', targetType: 'post', targetId: 'p1', authorId: 'u_joana', text: 'Já mandei meu pedido! Amei o último trabalho 😍', createdAt: ago(0, 2) },
+    { id: 'c1', targetType: 'post', targetId: 'p1', authorId: 'u_joana', text: 'Já mandei meu pedido! Amei o último trabalho!', createdAt: ago(0, 2) },
     { id: 'c2', targetType: 'post', targetId: 'p3', authorId: 'u_ana', text: 'Vou levar minha irmã pela primeira vez!', createdAt: ago(1, 5) },
     { id: 'c3', targetType: 'event', targetId: 'ev_ensaio_maracatu', authorId: 'u_pedro', text: 'Precisa levar algo ou é só chegar?', createdAt: ago(1) },
     { id: 'c4', targetType: 'event', targetId: 'ev_ensaio_maracatu', authorId: 'p_tambores', text: 'É só chegar, Pedro! Os instrumentos ficam com a gente.', createdAt: ago(0, 20) },

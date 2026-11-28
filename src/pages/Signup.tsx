@@ -5,6 +5,8 @@ import type { Role } from '../types'
 import { CITIES, LOCATIONS } from '../config/locations'
 import { CATEGORIES } from '../config/categories'
 import { DEFAULT_CULTURE } from '../config/cultures'
+import { Thumb } from '../components/Thumb'
+import { Icon } from '../components/Icon'
 
 export default function Signup() {
   const navigate = useNavigate()
@@ -19,15 +21,15 @@ export default function Signup() {
         <h1 className="center">Como você quer participar?</h1>
         <p className="center muted">Você pode mudar de ideia depois criando outra conta.</p>
         <div className="grid grid-2 mt">
-          <button className="card card-link" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => setRole('user')}>
-            <div style={{ fontSize: '2.4rem' }}>🙋🏾</div>
-            <h2>Sou público</h2>
+          <button className="card card-link role-card" onClick={() => setRole('user')}>
+            <Thumb category="danca" seed="publico" label="Público" />
+            <h2 style={{ marginTop: 6 }}>Sou público</h2>
             <p className="muted">Quero descobrir eventos, seguir produtores, comentar e contratar serviços.</p>
             <strong style={{ color: 'var(--c-secondary)' }}>Grátis para sempre</strong>
           </button>
-          <button className="card card-link" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => setRole('producer')}>
-            <div style={{ fontSize: '2.4rem' }}>🧵</div>
-            <h2>Sou Produtor Cultural</h2>
+          <button className="card card-link role-card" onClick={() => setRole('producer')}>
+            <Thumb category="trancas" seed="produtor" label="Produtor Cultural" />
+            <h2 style={{ marginTop: 6 }}>Sou Produtor Cultural</h2>
             <p className="muted">Trancista, ateliê, grupo, mestre, coletivo ou negócio. Quero publicar eventos e receber pedidos.</p>
             <strong style={{ color: 'var(--c-primary)' }}>Plano Raiz grátis · Semente e Comunidade</strong>
           </button>
@@ -43,7 +45,7 @@ export default function Signup() {
     <div style={{ maxWidth: 520, margin: '0 auto' }}>
       <div className="card">
         <button className="btn btn-ghost btn-sm" onClick={() => setRole(null)}>
-          ← Voltar
+          <Icon name="arrowLeft" size={16} /> Voltar
         </button>
         <h1 style={{ fontSize: '1.5rem', marginTop: 10 }}>{role === 'user' ? 'Criar conta de público' : 'Criar perfil de Produtor Cultural'}</h1>
         {error && <div className="error">{error}</div>}
@@ -94,7 +96,7 @@ export default function Signup() {
               <select id="cat" value={form.category} onChange={(e) => set('category', e.target.value)}>
                 {CATEGORIES.filter((c) => c.cultures.includes(DEFAULT_CULTURE)).map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.emoji} {c.name}
+                    {c.name}
                   </option>
                 ))}
               </select>

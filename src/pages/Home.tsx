@@ -5,10 +5,12 @@ import { searchEvents } from '../services/events'
 import { CATEGORIES } from '../config/categories'
 import { CULTURES } from '../config/cultures'
 import { BRAND } from '../config/brand'
-import { WeavePattern } from '../components/Logo'
+import { getPlan } from '../config/plans'
 import { EventCard } from '../components/EventCard'
 import { ProducerCard } from '../components/ProducerCard'
-import { getPlan } from '../config/plans'
+import { Thumb } from '../components/Thumb'
+import { Icon } from '../components/Icon'
+import logoDark from '../assets/brand/logo-dark.webp'
 
 const QUICK = ['tranças', 'maracatu', 'dança afro', 'feira negra']
 
@@ -29,15 +31,14 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <WeavePattern className="weave-bg" />
-        <div style={{ position: 'relative' }}>
-          <span className="chip" style={{ background: 'var(--c-accent)' }}>
-            {BRAND.meaning}
-          </span>
-          <h1 style={{ marginTop: 16 }}>{BRAND.slogan}</h1>
+        <div>
+          <span className="hero-tag">{BRAND.meaning}</span>
+          <h1>
+            Tecendo raízes, <span>encontros</span> e futuros.
+          </h1>
           <p>
-            Encontre eventos, trancistas, ateliês, grupos de dança, mestres e feiras da cultura afro-brasileira no Recife.
-            Quem faz a cultura ganha um lugar para ser encontrado, reconhecido e contratado.
+            Encontre eventos, trancistas, ateliês, grupos de dança, mestres e feiras da cultura afro-brasileira no Recife. Quem faz a cultura ganha um
+            lugar para ser encontrado, reconhecido e contratado.
           </p>
           <form
             className="hero-search"
@@ -46,33 +47,42 @@ export default function Home() {
               go(q)
             }}
           >
-            <input placeholder='Busque "maracatu", "tranças", "Boa Vista"...' value={q} onChange={(e) => setQ(e.target.value)} />
+            <Icon name="search" size={18} />
+            <input placeholder='Busque "maracatu", "tranças", "Boa Vista"...' aria-label="Buscar eventos" value={q} onChange={(e) => setQ(e.target.value)} />
             <button className="btn">Buscar</button>
           </form>
-          <div className="row" style={{ marginTop: 14 }}>
+          <div className="chip-row" style={{ marginTop: 14 }}>
             {QUICK.map((t) => (
-              <button key={t} className="chip" style={{ background: 'rgba(255,255,255,0.14)', color: '#fff' }} onClick={() => go(t)}>
+              <button key={t} className="chip" onClick={() => go(t)}>
                 {t}
               </button>
             ))}
           </div>
         </div>
+        <div className="hero-art">
+          <img src={logoDark} alt="" />
+        </div>
       </section>
 
       <div className="section-title">
-        <h2>Categorias</h2>
+        <h2>Explore por categoria</h2>
       </div>
-      <div className="row">
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 140px), 1fr))', gap: 12 }}>
         {CATEGORIES.map((c) => (
-          <Link key={c.id} to={`/eventos?categoria=${c.id}`} className="chip" style={{ padding: '8px 14px', fontSize: '0.9rem' }}>
-            {c.emoji} {c.name}
+          <Link key={c.id} to={`/eventos?categoria=${c.id}`} className="card card-link" style={{ padding: 10, gap: 8 }}>
+            <Thumb category={c.id} seed="cat" label={c.name} />
+            <strong className="small" style={{ padding: '0 4px 2px' }}>
+              {c.name}
+            </strong>
           </Link>
         ))}
       </div>
 
       <div className="section-title">
         <h2>Próximos eventos</h2>
-        <Link to="/eventos">Ver todos →</Link>
+        <Link to="/eventos">
+          Ver todos <Icon name="arrowRight" size={16} />
+        </Link>
       </div>
       <div className="grid grid-3">
         {upcoming.map((e) => (
@@ -82,7 +92,9 @@ export default function Home() {
 
       <div className="section-title">
         <h2>Produtores em destaque</h2>
-        <Link to="/produtores">Ver todos →</Link>
+        <Link to="/produtores">
+          Ver todos <Icon name="arrowRight" size={16} />
+        </Link>
       </div>
       <div className="grid grid-3">
         {producers.map((p) => (
@@ -94,22 +106,31 @@ export default function Home() {
         <h2>Como a TECE funciona</h2>
       </div>
       <div className="grid grid-3">
-        <div className="card">
-          <h3>🔎 Para o público</h3>
+        <div className="card feature-card">
+          <span className="feature-icon">
+            <Icon name="search" size={22} />
+          </span>
+          <h3>Para o público</h3>
           <p className="muted">Busque eventos e serviços por cidade, bairro, categoria, data, preço e acessibilidade. Comente, diga "Eu vou" e siga quem você admira.</p>
           <Link to="/cadastro" className="btn btn-outline btn-sm">
             Criar conta grátis
           </Link>
         </div>
-        <div className="card">
-          <h3>🧵 Para quem produz</h3>
+        <div className="card feature-card">
+          <span className="feature-icon">
+            <Icon name="inbox" size={22} />
+          </span>
+          <h3>Para quem produz</h3>
           <p className="muted">Perfil permanente com portfólio, agenda, avaliações e selo de verificação. Receba pedidos de interesse e orçamento direto no painel.</p>
           <Link to="/planos" className="btn btn-outline btn-sm">
             Ver planos
           </Link>
         </div>
-        <div className="card">
-          <h3>🌳 Raiz → Presente</h3>
+        <div className="card feature-card">
+          <span className="feature-icon">
+            <Icon name="link" size={22} />
+          </span>
+          <h3>Raiz → Presente</h3>
           <p className="muted">Cada perfil conta a origem da prática ao lado da oferta de hoje. Valoriza quem faz e ajuda a distinguir tradição de apropriação.</p>
           <Link to="/produtor/p_dandara" className="btn btn-outline btn-sm">
             Ver um exemplo
@@ -120,14 +141,14 @@ export default function Home() {
       <div className="section-title">
         <h2>Uma trama para muitas culturas</h2>
       </div>
-      <div className="grid grid-3">
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))' }}>
         {CULTURES.map((c) => (
           <div key={c.id} className={`card culture-card ${c.active ? '' : 'soon'}`}>
-            <div className="row between">
+            <div className="row between" style={{ marginBottom: 8 }}>
               <h3 style={{ margin: 0 }}>{c.name}</h3>
-              {!c.active && <span className="chip small">em breve</span>}
+              {!c.active && <span className="chip small">Em breve</span>}
             </div>
-            <p className="small muted" style={{ marginBottom: 0 }}>
+            <p className="small muted" style={{ margin: 0 }}>
               {c.description}
             </p>
           </div>

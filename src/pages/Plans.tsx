@@ -4,6 +4,7 @@ import { useCurrentUser } from '../hooks/useCurrentUser'
 import { subscribePlan } from '../services/users'
 import { PLANS, type Plan } from '../config/plans'
 import { formatPrice } from '../utils/format'
+import { Icon } from '../components/Icon'
 
 export default function Plans() {
   const me = useCurrentUser()
@@ -28,7 +29,7 @@ export default function Plans() {
           Para o público a TECE é sempre gratuita. Produtores começam grátis no Raiz e crescem com a plataforma. Pensado para caber no bolso de quem
           empreende sozinho.
         </p>
-        <div className="row" style={{ justifyContent: 'center', margin: '20px 0 32px' }}>
+        <div className="toggle-group" style={{ margin: '20px 0 36px' }}>
           <button className={`chip ${!yearly ? 'active' : ''}`} onClick={() => setYearly(false)}>
             Mensal
           </button>
@@ -62,12 +63,15 @@ export default function Plans() {
               <div className="small muted">{plan.audience}</div>
               <ul>
                 {plan.features.map((f) => (
-                  <li key={f}>{f}</li>
+                  <li key={f}>
+                    <Icon name="check" size={15} />
+                    <span>{f}</span>
+                  </li>
                 ))}
               </ul>
               {isCurrent ? (
                 <button className="btn btn-green" disabled>
-                  ✔ Seu plano atual
+                  <Icon name="check" size={16} /> Seu plano atual
                 </button>
               ) : (
                 <button className={`btn ${plan.highlight ? '' : 'btn-outline'}`} disabled={me?.role === 'user'} onClick={() => choose(plan)}>
@@ -86,10 +90,10 @@ export default function Plans() {
 
       {checkout && me && (
         <div
-          style={{ position: 'fixed', inset: 0, background: 'rgba(30,27,24,0.55)', display: 'grid', placeItems: 'center', zIndex: 50, padding: 20 }}
+          className="modal-backdrop"
           onClick={() => setCheckout(null)}
         >
-          <div className="card" style={{ maxWidth: 420, width: '100%' }} onClick={(e) => e.stopPropagation()}>
+          <div className="card modal" onClick={(e) => e.stopPropagation()}>
             <h2>Assinar plano {checkout.name}</h2>
             <p className="muted">
               {formatPrice(yearly ? checkout.priceYearly : checkout.priceMonthly)} /{yearly ? 'ano' : 'mês'} · primeiro mês grátis

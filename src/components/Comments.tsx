@@ -15,21 +15,21 @@ export function Comments({ targetType, targetId, compact = false }: { targetType
 
   return (
     <div>
-      {!compact && <h3>Comentários ({comments.length})</h3>}
+      {!compact && <h2>Comentários ({comments.length})</h2>}
       <div>
         {comments.map((c) => {
           const author = users.find((u) => u.id === c.authorId)
           if (!author) return null
           return (
             <div key={c.id} className="comment">
-              <Avatar user={author} size={32} />
+              <Avatar user={author} size={34} />
               <div className="comment-body">
                 <div className="row small" style={{ gap: 6 }}>
                   <UserLink user={author} />
-                  {author.role === 'producer' && <span className="chip small">Produtor</span>}
+                  {author.role === 'producer' && <span className="badge-plan">Produtor</span>}
                   <span className="muted">· {timeAgo(c.createdAt)}</span>
                 </div>
-                <div>{c.text}</div>
+                <p>{c.text}</p>
               </div>
             </div>
           )
@@ -37,22 +37,24 @@ export function Comments({ targetType, targetId, compact = false }: { targetType
       </div>
       {me ? (
         <form
-          className="row"
-          style={{ marginTop: 10, flexWrap: 'nowrap' }}
+          className="inline-form"
+          style={{ marginTop: 12 }}
           onSubmit={(e) => {
             e.preventDefault()
             addComment(me, targetType, targetId, text)
             setText('')
           }}
         >
-          <Avatar user={me} size={32} />
-          <input className="input" placeholder="Escreva um comentário..." value={text} onChange={(e) => setText(e.target.value)} />
+          <span className="hide-mobile">
+            <Avatar user={me} size={34} />
+          </span>
+          <input className="input" placeholder="Escreva um comentário..." aria-label="Comentário" value={text} onChange={(e) => setText(e.target.value)} />
           <button className="btn btn-sm" disabled={!text.trim()}>
             Enviar
           </button>
         </form>
       ) : (
-        <p className="small muted">
+        <p className="small muted" style={{ marginTop: 12 }}>
           <Link to="/entrar">Entre</Link> para comentar.
         </p>
       )}

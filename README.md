@@ -89,14 +89,27 @@ src/
 - As telas só falam com `src/services`. Para ir para produção, basta reimplementar os serviços sobre uma API real (Supabase, Firebase ou um backend próprio) com as mesmas assinaturas. As telas não mudam.
 - As permissões (quem publica, limites de plano, quem recebe orçamento) ficam centralizadas nos serviços, e não espalhadas na interface.
 
-### Trocar a paleta
-Edite só `src/styles/theme.css`. Todas as cores da interface e do logo vêm dessas variáveis (`--c-primary`, `--c-secondary`, `--c-accent`, `--c-ink`, `--c-bg`...). O favicon fica em `public/favicon.svg`.
+### Paleta, modo escuro e modo claro
+A paleta oficial fica em `src/styles/theme.css`:
+
+| Cor | HEX | Uso |
+| --- | --- | --- |
+| Laranja principal | `#F58218` | destaques, botões e grafismos |
+| Preto | `#0C0B09` | fundo principal |
+| Marrom escuro | `#2E1B0C` | degradê do fundo |
+| Marrom dos cards | `#1C1814` | blocos de conteúdo |
+| Branco quente | `#F6F0E8` | títulos e textos principais |
+| Bege acinzentado | `#CBBFB3` | textos secundários e rodapé |
+
+O site abre no **modo escuro** (a paleta oficial). O botão de sol/lua no topo troca para o **modo claro**, e a escolha fica salva no navegador. Todas as telas usam só as variáveis do tema.
 
 ### Expandir para outras culturas
 A cultura é um campo configurável. Para incluir culturas indígenas, quilombolas, ciganas e outras, ative ou adicione a cultura em `src/config/cultures.ts` e associe categorias em `src/config/categories.ts`. Nenhuma tela precisa ser refeita.
 
 ### Identidade visual
-O logo (`src/components/Logo.tsx`) segue o conceito **"a trama"**: fios de trança nagô que se cruzam e formam um pin de mapa, com o ponto central como o encontro. Tipografia: Sora (títulos) e Poppins (texto).
+A logo oficial fica em `src/assets/brand/`, já sem fundo: `logo-dark.webp` (letras claras, para fundo escuro), `logo-light.webp` (letras escuras, para o modo claro) e `mark.webp` (só o "T" trançado). O componente `src/components/Logo.tsx` escolhe a versão certa conforme o tema. Tipografia: Sora (títulos) e Poppins (texto).
+
+As imagens de eventos, posts e portfólio são ilustrações vetoriais por categoria (`src/components/Thumb.tsx`), no estilo da trama da logo. Em produção, entram as fotos enviadas pelos produtores.
 
 ## Fora do MVP (visão de futuro)
 Pagamento real (Pix e cartão), chat entre público e produtor, app mobile, mapa interativo, marketplace de produtos, curadoria comunitária para o selo, páginas de coletivo com vários integrantes e expansão para outras culturas.

@@ -1,26 +1,73 @@
 /*
  * TEMA DA TECE
- * Troque a paleta aqui. Todas as telas usam apenas estas variáveis.
- * (Paleta provisória: terracota, ouro, verde-folha, café e areia.)
+ * Paleta oficial:
+ *   Laranja principal  #F58218  destaques, subtítulos e grafismos
+ *   Preto              #0C0B09  fundo principal
+ *   Marrom escuro      #2E1B0C  degradê do fundo
+ *   Marrom dos cards   #1C1814  fundo dos blocos de conteúdo
+ *   Branco quente      #F6F0E8  títulos e textos principais
+ *   Bege acinzentado   #CBBFB3  textos secundários e rodapé
+ * O modo escuro usa a paleta como está; o modo claro inverte fundo e texto.
+ * Todas as telas usam só estas variáveis.
  */
-:root {
-  --c-primary: #c4532a; /* terracota: botões, links, destaques */
-  --c-primary-dark: #9c3d1c;
-  --c-secondary: #2f6b4f; /* verde-folha: selos, sucesso */
-  --c-accent: #e0a526; /* ouro: detalhes, avaliações */
-  --c-ink: #1e1b18; /* café: texto principal e fundos escuros */
-  --c-ink-soft: #5a524b; /* texto secundário */
-  --c-bg: #fbf5ec; /* areia: fundo da página */
-  --c-surface: #ffffff; /* cartões */
-  --c-border: #eadfce;
-  --c-muted: #f3eadc;
-  --c-danger: #b3261e;
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-primary: #f58218;
+  --c-primary-dark: #ff9a40; /* hover */
+  --c-on-primary: #0c0b09;
+  --c-link: #f58218;
+  --c-ink: #f6f0e8; /* texto principal */
+  --c-ink-soft: #cbbfb3; /* texto secundário */
+  --c-bg: #0c0b09;
+  --c-bg-grad: #2e1b0c;
+  --c-surface: #1c1814; /* cards */
+  --c-surface-2: #261f19;
+  --c-muted: #2a221b; /* chips, campos */
+  --c-border: rgba(203, 191, 179, 0.16);
+  --c-secondary: #8cc152; /* verificado / sucesso (verde da logo) */
+  --c-success-bg: rgba(140, 193, 82, 0.14);
+  --c-accent: #f58218; /* estrelas e detalhes */
+  --c-notice-bg: rgba(245, 130, 24, 0.12);
+  --c-danger: #ff7a6b;
+  --c-danger-bg: rgba(255, 122, 107, 0.12);
+  --c-header: rgba(12, 11, 9, 0.88);
+  --c-footer: #0c0b09;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
 
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-primary: #f58218;
+  --c-primary-dark: #dd6f08;
+  --c-on-primary: #0c0b09;
+  --c-link: #b35600;
+  --c-ink: #0c0b09;
+  --c-ink-soft: #5e5247;
+  --c-bg: #f6f0e8;
+  --c-bg-grad: #efe3d3;
+  --c-surface: #ffffff;
+  --c-surface-2: #faf6f0;
+  --c-muted: #efe6da;
+  --c-border: #e3d7c8;
+  --c-secondary: #4e7d1f;
+  --c-success-bg: #e8f1dc;
+  --c-accent: #e07408;
+  --c-notice-bg: #fdebd8;
+  --c-danger: #b3261e;
+  --c-danger-bg: #fde8e6;
+  --c-header: rgba(246, 240, 232, 0.9);
+  --c-footer: #1c1814;
+  --shadow: 0 1px 2px rgba(12, 11, 9, 0.05), 0 6px 20px rgba(12, 11, 9, 0.06);
+  --shadow-hover: 0 12px 28px rgba(12, 11, 9, 0.12);
+}
+
+:root {
   --font-display: 'Sora', 'Poppins', system-ui, sans-serif;
   --font-body: 'Poppins', system-ui, sans-serif;
-
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(30, 27, 24, 0.06), 0 6px 20px rgba(30, 27, 24, 0.06);
-  --max-width: 1160px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-width: 1180px;
+  --header-h: 68px;
 }

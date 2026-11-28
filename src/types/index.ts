@@ -16,7 +16,6 @@ export interface Service {
 
 export interface PortfolioItem {
   title: string
-  emoji: string
 }
 
 export interface RootsSection {
@@ -70,7 +69,6 @@ export interface CultureEvent {
   time: string // HH:MM
   price: number // 0 = gratuito
   accessibility: string[] // ids de config/accessibility
-  emoji: string
   going: string[] // ids de usuários que clicaram "Eu vou"
   createdAt: string
 }
@@ -79,7 +77,6 @@ export interface Post {
   id: string
   producerId: string
   text: string
-  emoji: string
   category: string
   likes: string[]
   createdAt: string
