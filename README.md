@@ -23,7 +23,10 @@ Em Pernambuco, 62,5% de quem é dono de negócio é negro, mas esses empreendedo
 | Feed onde **só produtores publicam** e o público comenta e curte | `/feed` |
 | **Planos** Raiz (grátis), Semente e Comunidade, com pagamento simulado e bloqueio do produtor sem plano | `/planos` |
 | Painel do produtor: métricas, pedidos, eventos, edição de perfil e pedido de verificação | `/painel` |
-| Área do público: eventos confirmados, pedidos e quem segue | `/minha-conta` |
+| Área do público: agenda, pedidos, quem segue e edição de perfil (avatar, interesses, e-mail e senha) | `/minha-conta` |
+| Mapa com os eventos perto da localização atual, filtro por raio e categoria | `/mapa` |
+| Comentários: o autor edita e apaga; o produtor modera os do próprio evento ou post | eventos e feed |
+| Sobre nós: objetivo do projeto | `/sobre` |
 
 ### Regras de negócio
 - Público é sempre gratuito: comenta, curte, segue, diz "Eu vou", avalia e faz pedidos. Não publica.
@@ -85,7 +88,7 @@ src/
 └── utils/         # Datas, preços e textos em pt-BR
 ```
 
-- **React 19 + TypeScript + Vite**, React Router. Sem backend: os dados ficam no navegador para a demo rodar em qualquer lugar.
+- **React 19 + TypeScript + Vite**, React Router e Leaflet (mapa com OpenStreetMap/CARTO, carregado só na página do mapa). Sem backend: os dados ficam no navegador para a demo rodar em qualquer lugar.
 - As telas só falam com `src/services`. Para ir para produção, basta reimplementar os serviços sobre uma API real (Supabase, Firebase ou um backend próprio) com as mesmas assinaturas. As telas não mudam.
 - As permissões (quem publica, limites de plano, quem recebe orçamento) ficam centralizadas nos serviços, e não espalhadas na interface.
 

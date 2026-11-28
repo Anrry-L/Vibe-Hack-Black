@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 export type Theme = 'dark' | 'light'
 const KEY = 'tece:theme'
+const listeners = new Set<() => void>()
 
 function initial(): Theme {
   try {
@@ -13,19 +14,33 @@ function initial(): Theme {
   return 'dark' // a paleta oficial da TECE é escura
 }
 
+let current: Theme = initial()
+
 export function applyInitialTheme() {
-  document.documentElement.dataset.theme = initial()
+  document.documentElement.dataset.theme = current
 }
 
+function setTheme(t: Theme) {
+  current = t
+  document.documentElement.dataset.theme = t
+  try {
+    localStorage.setItem(KEY, t)
+  } catch {
+    // ignora
+  }
+  listeners.forEach((l) => l())
+}
+
+/** Tema compartilhado por todo o app (cabeçalho, mapa, etc.). */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) || initial())
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem(KEY, theme)
-    } catch {
-      // ignora
-    }
-  }, [theme])
-  return { theme, toggle: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) }
+  const theme = useSyncExternalStore(
+    (l) => {
+      listeners.add(l)
+      return () => {
+        listeners.delete(l)
+      }
+    },
+    () => current,
+  )
+  return { theme, toggle: () => setTheme(current === 'dark' ? 'light' : 'dark') }
 }

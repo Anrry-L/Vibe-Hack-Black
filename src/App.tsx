@@ -1,5 +1,5 @@
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Layout } from './components/Layout'
 import { RequireAuth } from './components/RequireAuth'
 import Home from './pages/Home'
@@ -14,6 +14,10 @@ import Plans from './pages/Plans'
 import Dashboard from './pages/Dashboard'
 import MyAccount from './pages/MyAccount'
 import NotFound from './pages/NotFound'
+import About from './pages/About'
+
+// O mapa (Leaflet) só é carregado quando a página é aberta.
+const MapPage = lazy(() => import('./pages/MapPage'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -38,6 +42,15 @@ export default function App() {
           <Route path="produtor/:id" element={<ProducerProfile />} />
           <Route path="feed" element={<Feed />} />
           <Route path="planos" element={<Plans />} />
+          <Route
+            path="mapa"
+            element={
+              <Suspense fallback={<p className="muted">Carregando mapa...</p>}>
+                <MapPage />
+              </Suspense>
+            }
+          />
+          <Route path="sobre" element={<About />} />
           <Route path="entrar" element={<Login />} />
           <Route path="cadastro" element={<Signup />} />
           <Route

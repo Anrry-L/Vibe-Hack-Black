@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { CommentTarget } from '../types'
 import { useDB } from '../store/db'
 import { useCurrentUser } from '../hooks/useCurrentUser'
-import { addComment, canDeleteComment, deleteComment } from '../services/social'
+import { addComment, canDeleteComment, deleteComment, editComment } from '../services/social'
 import { timeAgo } from '../utils/format'
 import { Avatar, UserLink } from './ui'
 import { Icon } from './Icon'
@@ -14,6 +14,8 @@ export function Comments({ targetType, targetId, ownerId, compact = false }: { t
   const comments = useDB((db) => db.comments).filter((c) => c.targetType === targetType && c.targetId === targetId)
   const [text, setText] = useState('')
   const [confirming, setConfirming] = useState<string | null>(null)
+  const [editing, setEditing] = useState<string | null>(null)
+  const [draft, setDraft] = useState('')
 
   return (
     <div>
@@ -29,10 +31,41 @@ export function Comments({ targetType, targetId, ownerId, compact = false }: { t
                 <div className="row small" style={{ gap: 6 }}>
                   <UserLink user={author} />
                   {author.role === 'producer' && <span className="badge-plan">Produtor</span>}
-                  <span className="muted">· {timeAgo(c.createdAt)}</span>
+                  <span className="muted">
+                    · {timeAgo(c.createdAt)}
+                    {c.editedAt && ' · editado'}
+                  </span>
                 </div>
-                <p>{c.text}</p>
-                {me && canDeleteComment(me, c, ownerId) && (
+                {editing === c.id && me ? (
+                  <form
+                    className="comment-edit"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      editComment(me, c.id, draft)
+                      setEditing(null)
+                    }}
+                  >
+                    <textarea
+                      className="input"
+                      aria-label="Editar comentário"
+                      autoFocus
+                      value={draft}
+                      onChange={(e) => setDraft(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Escape' && setEditing(null)}
+                    />
+                    <div className="row">
+                      <button className="btn btn-sm" disabled={!draft.trim() || draft.trim() === c.text}>
+                        Salvar
+                      </button>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(null)}>
+                        Cancelar
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <p>{c.text}</p>
+                )}
+                {me && editing !== c.id && canDeleteComment(me, c, ownerId) && (
                   <div className="comment-actions">
                     {confirming === c.id ? (
                       <>
@@ -51,9 +84,24 @@ export function Comments({ targetType, targetId, ownerId, compact = false }: { t
                         </button>
                       </>
                     ) : (
-                      <button className="link-btn" onClick={() => setConfirming(c.id)} aria-label="Apagar comentário">
-                        <Icon name="trash" size={14} /> {c.authorId === me.id ? 'Apagar' : 'Remover'}
-                      </button>
+                      <>
+                        {c.authorId === me.id && (
+                          <button
+                            className="link-btn"
+                            onClick={() => {
+                              setEditing(c.id)
+                              setDraft(c.text)
+                              setConfirming(null)
+                            }}
+                            aria-label="Editar comentário"
+                          >
+                            <Icon name="edit" size={14} /> Editar
+                          </button>
+                        )}
+                        <button className="link-btn" onClick={() => setConfirming(c.id)} aria-label="Apagar comentário">
+                          <Icon name="trash" size={14} /> {c.authorId === me.id ? 'Apagar' : 'Remover'}
+                        </button>
+                      </>
                     )}
                   </div>
                 )}

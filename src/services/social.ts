@@ -92,3 +92,16 @@ export function deleteComment(user: User, commentId: string) {
     db.comments = db.comments.filter((x) => x.id !== commentId)
   })
 }
+
+/** Só quem escreveu pode editar o próprio comentário. */
+export function editComment(user: User, commentId: string, text: string) {
+  const clean = text.trim()
+  if (!clean) return
+  updateDB((db) => {
+    const c = db.comments.find((x) => x.id === commentId)
+    if (!c) return
+    if (c.authorId !== user.id) throw new PermissionError('Você só pode editar os seus comentários.')
+    c.text = clean
+    c.editedAt = new Date().toISOString()
+  })
+}

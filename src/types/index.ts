@@ -70,6 +70,8 @@ export interface CultureEvent {
   time: string // HH:MM
   price: number // 0 = gratuito
   accessibility: string[] // ids de config/accessibility
+  lat?: number
+  lng?: number
   going: string[] // ids de usuários que clicaram "Eu vou"
   createdAt: string
 }
@@ -92,6 +94,7 @@ export interface Comment {
   authorId: string
   text: string
   createdAt: string
+  editedAt?: string
 }
 
 export interface Review {

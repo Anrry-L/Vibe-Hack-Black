@@ -46,6 +46,7 @@ export function Layout() {
             <NavLink to="/planos">Planos</NavLink>
             {me?.role === 'producer' && <NavLink to="/painel">Painel</NavLink>}
             {me?.role === 'user' && <NavLink to="/minha-conta">Minha conta</NavLink>}
+            <NavLink to="/sobre">Sobre nós</NavLink>
             {me ? (
               <a
                 href="#/"
@@ -124,6 +125,8 @@ export function Layout() {
             <Link to="/produtores">Produtores</Link>
             <Link to="/feed">Feed</Link>
             <Link to="/planos">Planos</Link>
+            <Link to="/mapa">Mapa</Link>
+            <Link to="/sobre">Sobre nós</Link>
           </nav>
           <p className="quote">{BRAND.manifesto}</p>
         </div>

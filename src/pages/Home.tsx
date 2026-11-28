@@ -2,8 +2,6 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDB } from '../store/db'
 import { searchEvents } from '../services/events'
-import { CATEGORIES } from '../config/categories'
-import { CULTURES } from '../config/cultures'
 import { BRAND } from '../config/brand'
 import { getPlan } from '../config/plans'
 import { EventCard } from '../components/EventCard'
@@ -65,6 +63,9 @@ export default function Home() {
             <input placeholder='Busque "maracatu", "tranças", "Boa Vista"...' aria-label="Buscar eventos" value={q} onChange={(e) => setQ(e.target.value)} />
             <button className="btn">Buscar</button>
           </form>
+          <Link to="/mapa" className="btn btn-outline btn-sm hero-map">
+            <Icon name="pin" size={16} /> Ver eventos perto de mim no mapa
+          </Link>
           <div className="chip-row" style={{ marginTop: 14 }}>
             {QUICK.map((t) => (
               <button key={t} className="chip" onClick={() => go(t)}>
@@ -173,21 +174,6 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="section-title">
-        <div>
-          <span className="eyebrow">Categorias</span>
-          <h2>Explore pelo que você ama</h2>
-        </div>
-      </div>
-      <div className="h-scroll">
-        {CATEGORIES.map((c) => (
-          <Link key={c.id} to={`/eventos?categoria=${c.id}`} className="cat-tile">
-            <Thumb category={c.id} seed="cat" label={c.name} />
-            <span>{c.name}</span>
-          </Link>
-        ))}
-      </div>
-
       {spotlight?.producer && (
         <>
           <div className="section-title">
@@ -228,69 +214,6 @@ export default function Home() {
         </>
       )}
 
-      <section className="how">
-        <h2>Como a TECE funciona</h2>
-        <div className="how-grid">
-          <div>
-            <span className="feature-icon">
-              <Icon name="search" size={22} />
-            </span>
-            <h3>Você encontra</h3>
-            <p>Busque por cidade, bairro, categoria, data, preço e acessibilidade. Tudo num lugar só, sem depender de stories que somem.</p>
-          </div>
-          <div>
-            <span className="feature-icon">
-              <Icon name="hand" size={22} />
-            </span>
-            <h3>Você participa</h3>
-            <p>Diga "Eu vou", comente, siga e avalie. A confiança vem de quem esteve lá e do selo de verificação.</p>
-          </div>
-          <div>
-            <span className="feature-icon">
-              <Icon name="money" size={22} />
-            </span>
-            <h3>A cultura gera renda</h3>
-            <p>Pedidos de interesse e orçamento chegam direto no painel do produtor. Visibilidade que vira trabalho.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-band">
-        <div>
-          <h2 style={{ margin: 0 }}>Você faz cultura afro-brasileira?</h2>
-          <p className="muted" style={{ margin: '6px 0 0' }}>
-            Crie seu perfil de Produtor Cultural e comece grátis no plano Raiz.
-          </p>
-        </div>
-        <div className="row">
-          <Link to="/planos" className="btn btn-outline">
-            Ver planos
-          </Link>
-          <Link to="/cadastro" className="btn">
-            Criar perfil grátis
-          </Link>
-        </div>
-      </section>
-
-      <div className="section-title">
-        <div>
-          <span className="eyebrow">Uma trama para muitas culturas</span>
-          <h2>Feita para crescer com outras comunidades</h2>
-        </div>
-      </div>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))' }}>
-        {CULTURES.map((c) => (
-          <div key={c.id} className={`card culture-card ${c.active ? '' : 'soon'}`}>
-            <div className="row between" style={{ marginBottom: 8 }}>
-              <h3 style={{ margin: 0 }}>{c.name}</h3>
-              <span className="chip small">{c.active ? 'Disponível' : 'Em breve'}</span>
-            </div>
-            <p className="small muted" style={{ margin: 0 }}>
-              {c.description}
-            </p>
-          </div>
-        ))}
-      </div>
     </>
   )
 }
